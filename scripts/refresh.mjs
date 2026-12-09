@@ -60,7 +60,11 @@ const manualSignals = {
 };
 
 export async function checkManual(job, fetchPage, now) {
-  const url = job.listing || job.url;
+  const primary = job.listing || job.url;
+  const url = {
+    "ut-austin-49223":"https://utaustin.wd1.myworkdayjobs.com/wday/cxs/utaustin/utstaff/job/Research-Engineering--Scientist-Assitant---Computational-Biology-and-Protein-Modeling_R_00049223",
+    "az-r261783":"https://careers.astrazeneca.com/job/-/-/7684/101927379408"
+  }[job.id] || primary;
   if (job.deadline && new Date(now).toISOString().slice(0,10) > job.deadline) {
     return { state: "closed", note: "Employer deadline passed." };
   }
@@ -68,12 +72,41 @@ export async function checkManual(job, fetchPage, now) {
     signal: AbortSignal.timeout(15000), headers: { Accept: "text/html" }
   });
   const samePage = response.url ? new URL(response.url).pathname === new URL(url).pathname : true;
-  if (samePage && (response.status === 404 || response.status === 410)) {
+  if (samePage && url === primary && (response.status === 404 || response.status === 410)) {
     return { state: "closed", note: "Employer posting returned " + response.status + "." };
   }
-  if (!response.ok || !samePage) return { state: "unconfirmed", note: "Employer portal requires a manual check." };
+  if (!response.ok) return { state: "unconfirmed", note: "Employer portal requires a manual check." };
   // Strip scripts, templates and styles before examining visible employer language.
   const html = await response.text();
+  if (job.id === "ut-austin-49223") {
+    const info = JSON.parse(html).jobPostingInfo;
+    if (info?.jobReqId === "R_00049223" && typeof info.canApply === "boolean") {
+      return info.canApply ? { state:"listed", note:"Employer marks this requisition open for applications." }
+        : { state:"closed", note:"Employer marks this requisition closed to applications." };
+    }
+  }
+  if (job.id === "wistar-1097") {
+    const payload = html.match(/<script\b[^>]+id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+    const info = payload && JSON.parse(payload[1]).props?.pageProps?.jobData;
+    if (info?.jobPostingId === 5496 && manualSignals[job.id].test(info.jobTitle) && info.postingStatus === 1) {
+      return { state:"listed", note:"Employer publishes the named requisition with an active posting status." };
+    }
+  }
+  if (job.id === "scripps-resea005408" && manualSignals[job.id].test(html)) {
+    const closed = html.match(/"OpportunityIsClosed"\s*:\s*(true|false)/i);
+    if (closed) return closed[1].toLowerCase() === "true" ? { state:"closed",note:"Employer marks the opportunity closed." }
+      : { state:"listed",note:"Employer marks the named opportunity open." };
+  }
+  const schema = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const [,payload] of schema) {
+    let parsed;
+    try { parsed = JSON.parse(payload); } catch { continue; }
+    const objects = parsed?.["@graph"] || (Array.isArray(parsed) ? parsed : [parsed]);
+    const posting = objects.find(entry => entry?.["@type"] === "JobPosting" && manualSignals[job.id]?.test(entry.title || ""));
+    if (posting && (!posting.validThrough || Date.parse(posting.validThrough) >= now)) {
+      return { state:"listed",note:"Employer publishes a matching structured job posting." };
+    }
+  }
   if (job.id === "desres-909") {
     const applicationLink = /<a\b[^>]*\bhref\s*=\s*["'][^"']*apply\.deshawresearch\.com\/careers\/Register\?[^"']*\bpipelineId=909\b[^"']*["']/i;
     return applicationLink.test(html)

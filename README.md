@@ -16,7 +16,7 @@ Six employer boards publish listings through Greenhouse or Ashby. The refresh re
 
 Individually researched roles have dated requirements. [Manual-posting checks](docs/data/manual.json) report whether an employer page shows the role and an application action, confirms a closure, or needs someone to check the portal. An unchanged JavaScript shell or a login screen has insufficient evidence of availability. Confirm terms and application status on the employer’s own page.
 
-The owner’s refresh task updates the public snapshot every two days. GitHub Pages publishes changes to `main` from the `docs/` directory. Each public data update has a commit and a timestamp in the [refresh summary](docs/data/refresh.json). Job links can also refresh directly from the live feeds in your browser.
+The owner’s local Codex task is scheduled every other day at 9:00 a.m. America/New_York. It needs the owner’s Codex runtime, network, and GitHub login to execute. GitHub Pages publishes changes to `main` from the `docs/` directory. Each public data update has a commit and a timestamp in the [refresh summary](docs/data/refresh.json). You can also refresh the connected feeds directly in your browser.
 
 ## Run or fork
 
