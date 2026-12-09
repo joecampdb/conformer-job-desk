@@ -13,7 +13,7 @@
         "requirement": "Ph.D. in computational chemistry, or related field",
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
         "why": "The employer’s posting mentions computational chemist. Employer updated 2026-12-02.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "schrdinger-8045314003",
@@ -27,7 +27,7 @@
         "requirement": "PhD in Computational Chemistry, Structural Biology, or a related discipline",
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
         "why": "The employer’s posting mentions computational chemist. Employer updated 2026-12-02.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "schrdinger-7786803003",
@@ -41,7 +41,7 @@
         "requirement": "Master’s or PhD in Computational Chemistry, Biophysics, or a related field",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions force field. Employer updated 2026-12-02.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "schrdinger-7776872003",
@@ -55,7 +55,7 @@
         "requirement": "A PhD (or extensive experience) in Chemistry, Materials Science, Engineering, Computer Science, or Physics",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions force field. Employer updated 2026-12-02.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "schrdinger-8008663003",
@@ -69,7 +69,7 @@
         "requirement": "Bachelor’s degree or higher in Chemistry, Physics, Computer Science, or a related field",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions virtual screening. Employer updated 2026-12-02.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       }
     ],
     "keys": [
@@ -113,7 +113,7 @@
       "7622156003"
     ],
     "date": "2026-12-09",
-    "at": 1796785924161
+    "at": 1796806680821
   },
   "manifoldbio": {
     "items": [
@@ -129,7 +129,7 @@
         "requirement": "Bachelor's or Master's degree in Computer Science, Machine Learning, Computational Biology, or related field",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-04-30.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       }
     ],
     "keys": [
@@ -148,7 +148,7 @@
       "5267857007"
     ],
     "date": "2026-12-09",
-    "at": 1796785924161
+    "at": 1796806680821
   },
   "xairatherapeutics": {
     "items": [
@@ -164,7 +164,7 @@
         "requirement": "Recent MS or PhD graduates (or equivalent research experience) in ML/AI, computational biology, biomedical engineering, or related fields",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions drug discovery. Employer updated 2026-10-09.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "xairatherapeutics-5156238007",
@@ -178,7 +178,7 @@
         "requirement": "Recent MS or PhD graduates (or equivalent research experience) in ML/AI, computational biology, biomedical engineering, or related fields",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-10-09.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "xairatherapeutics-5036777007",
@@ -192,7 +192,7 @@
         "requirement": "Experience with representation learning (self-supervised, contrastive, masked modeling, etc.)",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions drug discovery. Employer updated 2026-11-05.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "xairatherapeutics-4957313007",
@@ -206,7 +206,7 @@
         "requirement": "PhD in Computer Science/Artificial Intelligence/ Machine Learning or related technical fields",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-10-09.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "xairatherapeutics-5005200007",
@@ -220,7 +220,7 @@
         "requirement": "Degree in Computer Science, Machine Learning, Computational Biology, Biomedical Informatics, or related field.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions biomedical ai. Employer updated 2026-11-05.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       }
     ],
     "keys": [
@@ -244,7 +244,7 @@
       "5251039007"
     ],
     "date": "2026-12-09",
-    "at": 1796785924161
+    "at": 1796806680821
   },
   "lilasciences": {
     "items": [
@@ -260,7 +260,7 @@
         "requirement": "PhD in Computational Biology, Bioinformatics, Computational Genomics, Biostatistics, Machine Learning, or a related quantitative field, with research centered on biological data.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions bioml. Employer updated 2026-12-07.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "lilasciences-4505107009",
@@ -274,7 +274,7 @@
         "requirement": "MS or PhD in computer science, machine learning, computational biology, biophysics, bioengineering or a similar quantitative field, or equivalent industry experience.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-12-07.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       }
     ],
     "keys": [
@@ -389,7 +389,7 @@
       "4423474009"
     ],
     "date": "2026-12-09",
-    "at": 1796785924161
+    "at": 1796806680821
   },
   "radical-numerics": {
     "items": [
@@ -405,7 +405,7 @@
         "requirement": "Strong Python and ML tooling experience (PyTorch or JAX, experiment management, distributed training).",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions biological data. Employer published 2026-03-17.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "radical-numerics-1231630f-f9b5-4f0e-9b08-475fcfd2f3c6",
@@ -419,7 +419,7 @@
         "requirement": "You write production code in Python and at least one typed language, and you are comfortable with containers and infrastructure as…",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions biological data. Employer published 2026-07-03.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "radical-numerics-8c906b4c-c071-4cf5-b073-296ef14f1553",
@@ -433,7 +433,7 @@
         "requirement": "…biology, demonstrated through a PhD or equivalent research or industry experience.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions computational biology. Employer published 2026-11-06.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       }
     ],
     "keys": [
@@ -452,7 +452,7 @@
       "b5615a1c-5054-4876-8aca-d7134b05b068"
     ],
     "date": "2026-12-09",
-    "at": 1796785924161
+    "at": 1796806680821
   },
   "chaidiscovery": {
     "items": [
@@ -468,7 +468,7 @@
         "requirement": "Hands-on experience designing and training large models.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein structure prediction. Employer published 2026-11-03.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "chaidiscovery-16c7c2b9-1bb4-4bea-84be-2eadf913843f",
@@ -482,7 +482,7 @@
         "requirement": "Review the employer’s listed qualifications and experience requirements.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions drug discovery. Employer published 2025-06-30.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "chaidiscovery-19fcda8f-b68a-465a-a960-edc49c7ecdb9",
@@ -496,7 +496,7 @@
         "requirement": "Review the employer’s listed qualifications and experience requirements.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein structure prediction. Employer published 2026-03-06.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "chaidiscovery-9cc94a28-cac9-48a4-a44c-685a870b6288",
@@ -510,7 +510,7 @@
         "requirement": "We value academic research and drug discovery industry experience in antibody engineering, protein design, and computational methods. We are more than…",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer published 2026-08-28.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "chaidiscovery-64fcb54e-d008-4551-858a-5c0f3b48f270",
@@ -524,7 +524,7 @@
         "requirement": "Ideal backgrounds include deep industry experience with top AI/ML teams working in large ML codebases, with strong software system design skills,…",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein structure prediction. Employer published 2024-09-04.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       },
       {
         "id": "chaidiscovery-4b3b298d-f284-4a2a-80a1-868ddec8d9a9",
@@ -538,7 +538,7 @@
         "requirement": "Deep software engineering expertise, with experience working in large codebases.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions structure prediction. Employer published 2026-11-03.",
-        "checked": "2026-12-08"
+        "checked": "2026-12-09"
       }
     ],
     "keys": [
@@ -568,6 +568,6 @@
       "c3750df4-1e0d-4c4c-b9a8-ed8359c03087"
     ],
     "date": "2026-12-09",
-    "at": 1796785924161
+    "at": 1796806680821
   }
 }

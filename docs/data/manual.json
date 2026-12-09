@@ -2,49 +2,49 @@
   "wistar-1097": {
     "state": "listed",
     "note": "Employer publishes the named requisition with an active posting status.",
-    "at": 1796785924161,
-    "lastConfirmed": 1796785924161
+    "at": 1796806680821,
+    "lastConfirmed": 1796806680821
   },
   "scripps-resea005408": {
-    "state": "unconfirmed",
-    "note": "Employer portal requires a manual check.",
-    "at": 1796785924161,
-    "lastConfirmed": null
+    "state": "listed",
+    "note": "Employer marks the named opportunity open.",
+    "at": 1796806680821,
+    "lastConfirmed": 1796806680821
   },
   "ut-austin-49223": {
     "state": "unconfirmed",
     "note": "Employer portal requires a manual check.",
-    "at": 1796785924161,
+    "at": 1796806680821,
     "lastConfirmed": null
   },
   "desres-909": {
     "state": "listed",
     "note": "Employer lists the application link for this requisition.",
-    "at": 1796785924161,
-    "lastConfirmed": 1796785924161
+    "at": 1796806680821,
+    "lastConfirmed": 1796806680821
   },
   "rutgers-26fa0971": {
     "state": "listed",
     "note": "Employer page shows the requisition and an application action.",
-    "at": 1796785924161,
-    "lastConfirmed": 1796785924161
+    "at": 1796806680821,
+    "lastConfirmed": 1796806680821
   },
   "promega-4401": {
     "state": "listed",
     "note": "Employer publishes a matching structured job posting.",
-    "at": 1796785924161,
-    "lastConfirmed": 1796785924161
+    "at": 1796806680821,
+    "lastConfirmed": 1796806680821
   },
   "az-r261783": {
     "state": "listed",
     "note": "Employer page shows the requisition and an application action.",
-    "at": 1796785924161,
-    "lastConfirmed": 1796785924161
+    "at": 1796806680821,
+    "lastConfirmed": 1796806680821
   },
   "takeda-r0187096": {
     "state": "listed",
     "note": "Employer page shows the requisition and an application action.",
-    "at": 1796785924161,
-    "lastConfirmed": 1796785924161
+    "at": 1796806680821,
+    "lastConfirmed": 1796806680821
   }
 }
