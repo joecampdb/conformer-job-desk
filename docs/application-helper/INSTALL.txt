@@ -30,8 +30,11 @@ Send a selected batch
 
 1. On the Conformer job desk, open the batch dialog and select the roles.
    Click the browser extension and choose Use selected batch.
-2. In the extension's review tab choose your résumé PDF and Prepare selected
-   forms. Grant Greenhouse access if you want to use its hosted forms.
+2. In the review tab choose One shared PDF, or select One PDF per role
+   and choose the generated PDFs together. Each role-specific filename must
+   match the Conformer job ID exactly (for example, schrdinger-8008663003.pdf).
+   A missing, duplicate or invalid PDF blocks that row. A file or mode
+   change requires fresh preparation. Click Prepare selected forms. Grant Greenhouse access if you want to use its hosted forms.
    The browser opens each selected, supported application. An employer may
    receive your attachment during this preparation step.
 3. Use Review form to check the actual answers and resolve employer questions.

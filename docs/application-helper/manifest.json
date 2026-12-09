@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Conformer · Application Helper",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Keep your application answers on this device and fill matching fields after a preview.",
   "permissions": ["activeTab", "scripting", "storage"],
   "optional_host_permissions": ["https://job-boards.greenhouse.io/*"],

@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id);
 const permission={origins:["https://job-boards.greenhouse.io/*"]};
 const sessionKey="batch/"+location.hash.slice(1);
-let batch, rows=[], busy=false, profile={}, filename="";
+let batch, rows=[], busy=false, profile={};
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function jobOf(input) {
   try {
@@ -13,6 +13,21 @@ function jobOf(input) {
     const supported=url.origin==="https://job-boards.greenhouse.io" && matched && input.id===matched[1]+"-"+matched[2];
     return {...input,supported:!!supported,path,url:supported ? url.origin+path+"#application-form" : url.href};
   } catch { return null; }
+}
+function rolePdfFiles(files) {
+  const byName = new Map();
+  for (const file of files) {
+    // A repeated name from different directories is ambiguous.
+    byName.set(file.name, byName.has(file.name) ? null : file);
+  }
+  return byName;
+}
+function pdfForRole(files, job) {
+  const name = job.id + ".pdf";
+  if (!files.has(name)) throw Error("Missing role PDF: " + name);
+  const file = files.get(name);
+  if (!file) throw Error("Duplicate role PDF: " + name + ". Select only one copy.");
+  return file;
 }
 function node(tag,content) { const n=document.createElement(tag); n.textContent=content;return n; }
 function ledgerKey(job) { return "gh-receipt/"+job.path; }
@@ -31,18 +46,24 @@ function display() {
     body.append(node("strong",j.title),node("small",j.company+(j.supported ? " · "+j.path.split("/")[1] : "")));
     const status=row.ledger ? ledgerText(row.ledger) : !j.supported ? "Complete on employer portal" : row.report ? row.report.issue || "Ready to submit" : "Waiting for preparation";
     body.append(node("small",status));
+    if (el("pdfMode").value === "tailored") body.append(node("small","Role PDF: " + j.id + ".pdf"));
     if (row.report?.applicant) body.append(node("small",row.report.applicant+" · "+row.report.file));
     const op=node("a",row.tabId ? "Review form" : "Employer form"); op.className="form-link";op.href=j.url;op.target="_blank";op.rel="noopener noreferrer";
     if (row.tabId) op.onclick=async e=>{e.preventDefault();try{const tab=await chrome.tabs.update(row.tabId,{active:true});await chrome.windows.update(tab.windowId,{focused:true});}catch{row.tabId=null;row.report=null;display();}};
     line.append(choice,body,op);container.append(line);
   }
-  const ready=rows.filter(r=>r.selected && r.report && !r.report.issue && !r.ledger).length;
+  const ready=rows.filter(r=>r.selected && !r.needsPreparation && r.report && !r.report.issue && !r.ledger).length;
   el("send").textContent="Apply to "+ready+" ready "+(ready===1?"form":"forms");
   el("send").disabled=busy || !ready;
   el("prepare").disabled=busy || !rows.some(r=>r.selected && r.job.supported && !r.ledger);
   el("recheck").disabled=busy || !rows.some(r=>r.tabId && r.ledger?.state!=="confirmed");
   el("sync").disabled=busy || !rows.some(r=>r.ledger?.state==="confirmed");
-  el("resume").disabled=busy;
+  const tailored = el("pdfMode").value === "tailored";
+  el("pdfMode").disabled=busy;
+  el("resume").disabled=busy || tailored;
+  el("rolePdfs").disabled=busy || !tailored;
+  el("sharedPicker").hidden=tailored;
+  el("tailoredPicker").hidden=!tailored;
 }
 async function run(fn) {
   if (busy) return;
@@ -51,11 +72,15 @@ async function run(fn) {
   catch(e) { el("status").textContent=e.message || "The browser could not complete that action."; }
   finally { busy=false;display(); }
 }
-async function encodeFile(file) {
+async function encodeFile(file, tailored=false) {
   if (!file) return null;
   if (!/\.pdf$/i.test(file.name) || file.size>10*1024*1024 || (await file.slice(0,5).text())!=="%PDF-") throw Error("Choose a PDF of up to 10 MB.");
+  if (tailored && !(await file.slice(-1024).text()).trimEnd().endsWith("%%EOF")) throw Error("The selected PDF is incomplete.");
   const base64=await new Promise((resolve,reject)=>{ const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file); });
-  return {name:file.name,base64};
+  if (!tailored) return {name:file.name,base64};
+  const hash=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+  const digest=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+  return {name:file.name,base64,digest,tailored:true};
 }
 async function activeForm(row,open) {
   if(row.tabId) {
@@ -92,7 +117,7 @@ async function inspectOne(row,file,prepare) {
     if (row.ledger) return;
     row.readyDocument=await loadForm(row,prepare);
     row.report=await callPage(row.readyDocument,prepare ? "prepare" : "inspect",
-      prepare ? [row.job,profile,file] : [row.job,profile,row.expectedFile || ""]);
+      prepare ? [row.job,profile,file] : [row.job,profile,row.expectedFile || "",row.expectedDigest]);
   } catch { row.report={issue:"Form unavailable. Review it on the employer’s tab."}; }
 }
 el("prepare").onclick=async()=>{
@@ -101,16 +126,29 @@ el("prepare").onclick=async()=>{
   try { allowed=await chrome.permissions.request(permission); } catch {}
   if (!allowed) {el("status").textContent="Greenhouse access was not granted. Employer links still work.";return;}
   await run(async()=>{
-    const file=await encodeFile(el("resume").files[0]); filename=file?.name || "";
+    const tailored = el("pdfMode").value === "tailored";
+    const files = tailored ? rolePdfFiles(el("rolePdfs").files) : null;
+    const shared = tailored ? null : await encodeFile(el("resume").files[0]);
     profile=(await chrome.storage.local.get("answers")).answers || {};
     for(const row of rows.filter(r=>r.selected && r.job.supported && !r.ledger)) {
       el("status").textContent="Preparing "+row.job.company+" · "+row.job.title;
-      if (file) {
-        row.expectedFile=filename;
-        batch.expectedFiles={...batch.expectedFiles,[row.job.id]:filename};
-        await chrome.storage.session.set({[sessionKey]:batch});
+      row.needsPreparation=true;
+      row.readyDocument=null;
+      try {
+        // Encode only the current row. Session storage contains filenames only.
+        const file = tailored ? await encodeFile(pdfForRole(files,row.job),true) : shared;
+        if (file) {
+          row.expectedFile=file.name;
+          batch.expectedFiles={...batch.expectedFiles,[row.job.id]:file.name};
+          await chrome.storage.session.set({[sessionKey]:batch});
+        }
+        row.expectedDigest=file?.digest || "";
+        await inspectOne(row,file,true);
+        row.needsPreparation = tailored && !row.report?.attachmentVerified;
+      } catch (error) {
+        row.report={issue:error.message || "Unable to read the selected PDF."};
       }
-      await inspectOne(row,file,true); display();
+      display();
     }
     el("status").textContent="Preparation finished. Review the forms below. Recheck after editing an employer tab.";
   });
@@ -118,7 +156,12 @@ el("prepare").onclick=async()=>{
 el("recheck").onclick=()=>run(async()=>{
   profile=(await chrome.storage.local.get("answers")).answers || {};
   for(const row of rows.filter(r=>r.tabId && r.ledger?.state!=="confirmed")) {
-    if (!row.ledger) {await inspectOne(row,null,false);continue;}
+    if (!row.ledger) {
+      if (row.needsPreparation) {
+        row.report ??= {issue:"Prepare this row using your current PDF selection."};
+      } else await inspectOne(row,null,false);
+      continue;
+    }
     const key=ledgerKey(row.job);
     await navigator.locks.request(key,async()=>{
       const record=await ledger(row.job);
@@ -148,12 +191,12 @@ async function applyOne(row) {
   const job=row.job,key=ledgerKey(job);
   await navigator.locks.request(key, async()=>{
     row.ledger=await ledger(job);if (row.ledger) return;
-    if(!row.readyDocument || !row.report?.signature) return;
+    if(row.needsPreparation || !row.readyDocument || !row.report?.signature) return;
     const holding={state:"attempted",at:new Date().toISOString(),tabId:row.tabId};
     // Persist before crossing the submission boundary, including if the browser closes mid-click.
     await chrome.storage.local.set({[key]:holding});row.ledger=holding;
     try {
-      const outcome=await callPage(row.readyDocument,"send",[job,profile,row.expectedFile||"",row.report.signature]);
+      const outcome=await callPage(row.readyDocument,"send",[job,profile,row.expectedFile||"",row.report.signature,row.expectedDigest]);
       if(outcome?.clicked===false) {
         await chrome.storage.local.remove(key);row.ledger=null;row.report={issue:outcome.issue};return;
       }
@@ -166,7 +209,7 @@ async function applyOne(row) {
   });
 }
 el("send").onclick=()=>run(async()=>{
-  const selected=rows.filter(r=>r.selected && r.report && !r.report.issue && !r.ledger);
+  const selected=rows.filter(r=>r.selected && !r.needsPreparation && r.report && !r.report.issue && !r.ledger);
   for(const row of selected) {
     el("status").textContent="Submitting "+row.job.title+" at "+row.job.company;
     await applyOne(row);display();
@@ -182,17 +225,34 @@ el("sync").onclick=()=>run(async()=>{
     },args:[batch.origin,batch.path,receipts]});
   el("status").textContent=result?.result ? "Confirmed receipts shared with the original desk." : "Open the original job desk to sync receipts.";
 });
-el("resume").onchange=()=>{for(const r of rows){r.report=null;r.readyDocument=null;}display();};
+function selectionChanged() {
+  for (const row of rows) {
+    row.report=null;
+    row.readyDocument=null;
+    row.needsPreparation=true;
+    row.expectedFile="";
+    row.expectedDigest="";
+  }
+  if (batch) {
+    batch.pdfMode=el("pdfMode").value;
+    batch.selectionChanged=true;
+    batch.expectedFiles={};
+    chrome.storage.session.set({[sessionKey]:batch}).catch(()=>{el("status").textContent="Selection applies in this tab only.";});
+  }
+  display();
+}
+el("resume").onchange=el("rolePdfs").onchange=el("pdfMode").onchange=selectionChanged;
 (async()=>{
   batch=(await chrome.storage.session.get(sessionKey))[sessionKey];
   if (!batch) {display();el("status").textContent="Return to the job desk and reopen your selected batch.";return;}
+  el("pdfMode").value=batch.pdfMode==="tailored" ? "tailored" : "shared";
   const seen=new Set();
   for(const input of batch.jobs) {
     const job=jobOf(input);if (!job || seen.has(job.id) || seen.has(job.url)) continue;
     seen.add(job.id);seen.add(job.url);
     const record=job.supported ? await ledger(job) : null;
     rows.push({job,selected:job.supported && !record,tabId:batch.tabs?.[job.id] || record?.tabId || null,
-      expectedFile:batch.expectedFiles?.[job.id] || "",ledger:record});
+      expectedFile:batch.expectedFiles?.[job.id] || "",needsPreparation:batch.pdfMode==="tailored" || !!batch.selectionChanged,ledger:record});
   }
   display();
 })().catch(()=>{display();el("status").textContent="Unable to load this selection.";});

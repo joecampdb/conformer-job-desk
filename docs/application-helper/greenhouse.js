@@ -49,7 +49,11 @@
       .filter(e=>visible(e) && /^submit application$/i.test(tidy(e.textContent || e.value)));
     return buttons.length === 1 && !buttons[0].matches(":disabled,[aria-disabled=true]") ? buttons[0] : null;
   }
-  async function inspect(job, profile, expectedFile) {
+  async function fileDigest(file) {
+    const bytes=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+    return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  async function inspect(job, profile, expectedFile, expectedDigest) {
     const form=formFor(job);
     if (!form) return {issue:"Open the exact employer listing and wait for its application form."};
     const wait=new Set();
@@ -86,6 +90,10 @@
       wait.add("Wait for the employer to accept and display your résumé attachment.");
     }
     if (expectedFile && name!==expectedFile) wait.add("Confirm the selected résumé is attached.");
+    const attached = expectedDigest && form.querySelector("input[type=file]#resume")?.files?.[0];
+    if (attached && (attached.size>10*1024*1024 || await fileDigest(attached) !== expectedDigest)) {
+      wait.add("The attached PDF changed. Remove it and prepare this role again.");
+    }
     if (!submitButton(form)) wait.add("Employer submit button unavailable.");
     if (form.querySelector('[aria-busy=true],progress')) wait.add("Employer is processing the form.");
     const answerState=[...form.querySelectorAll("input:not([type=hidden]),textarea,select,[role=combobox]")].map(e=>
@@ -100,23 +108,33 @@
     if (!form) return {issue:"Employer form is still loading or the role has changed."};
     const matches=globalThis.molecularJobsHelper.preview(profile);
     await globalThis.molecularJobsHelper.fill(matches.map(r=>r.id));
+    let attachmentVerified = false;
     if (file) {
       const input=form.querySelector('input[type=file]#resume');
       const group=form.querySelector('[aria-labelledby="upload-label-resume"]');
-      const existing=group && fileName(group);
+      const existing=(group && fileName(group)) || input?.files?.[0]?.name;
+      if (file.tailored && (existing || group?.querySelector("textarea")?.value)) {
+        const attached = input?.files?.[0];
+        if (attached && attached.name === file.name && attached.size <= 10*1024*1024) {
+          attachmentVerified = (await fileDigest(attached)) === file.digest;
+        }
+        if (!attachmentVerified) return {issue:"Remove the existing résumé on the employer tab, then prepare this role again."};
+      }
       if (input && !input.disabled && !existing && !input.files?.length && !group?.querySelector("textarea")?.value) {
         const blob=Uint8Array.from(atob(file.base64),c=>c.charCodeAt(0)), dt=new DataTransfer();
         dt.items.add(new File([blob],file.name,{type:"application/pdf"}));
         input.files=dt.files;
         input.dispatchEvent(new Event("change",{bubbles:true}));
+        attachmentVerified = true;
         await pause(450);
       }
     }
-    return inspect(job,profile,file?.name || "");
+    if (file?.tailored && !attachmentVerified) return {issue:"The employer’s résumé upload is unavailable. Check its form."};
+    return { ...await inspect(job,profile,file?.name || "",file?.digest), attachmentVerified };
   }
-  async function send(job,profile,expectedFile,signature) {
+  async function send(job,profile,expectedFile,signature,expectedDigest) {
     const form=formFor(job);
-    const fresh=await inspect(job,profile,expectedFile);
+    const fresh=await inspect(job,profile,expectedFile,expectedDigest);
     if (fresh.issue || !form || fresh.signature!==signature || formFor(job)!==form) return {clicked:false,issue:fresh.issue || "Answers changed. Recheck this form."};
     const button=submitButton(form);
     if (!button) return {clicked:false,issue:"Employer submit control changed."};

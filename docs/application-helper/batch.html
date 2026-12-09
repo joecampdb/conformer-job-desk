@@ -4,7 +4,10 @@
 </head><body><header><span class="mark" aria-hidden="true">C</span><div><div class="brand">Conformer</div><h1>Review applications</h1></div></header>
 <main><section><h2>Prepare your selected forms</h2>
 <p>Choose the résumé to attach. Preparing opens the selected Greenhouse employer pages and fills saved answers. Employers may receive attachments as soon as you add them. Other portals have direct application links below.</p>
-<label>Résumé PDF <input id="resume" type="file" accept=".pdf,application/pdf"></label>
+<label>Résumé selection <select id="pdfMode"><option value="shared">One shared PDF</option><option value="tailored">One PDF per role</option></select></label>
+<label id="sharedPicker">Résumé PDF <input id="resume" type="file" accept=".pdf,application/pdf"></label>
+<div id="tailoredPicker" hidden><label>Role-specific PDFs <input id="rolePdfs" type="file" multiple accept=".pdf,application/pdf" aria-describedby="filenameHint"></label>
+<p id="filenameHint">Select files named with the exact Conformer job ID followed by .pdf. Each Greenhouse role needs one matching PDF, up to 10 MB.</p></div>
 <div class="actions"><button id="prepare">Prepare selected forms</button><button id="recheck">Recheck open forms</button></div></section>
 <section><h2>Employers and receipts</h2><p>Review the employers, applicant and attachment below. Open any form to check the actual answers or complete a required question. One Apply click submits each checked, ready form through its employer’s submit button.</p>
 <div id="jobs"></div><div class="actions"><button id="send" class="primary" disabled>Apply to ready forms</button><button id="sync">Sync confirmed receipts to desk</button></div>

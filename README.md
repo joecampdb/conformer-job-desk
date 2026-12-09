@@ -14,7 +14,7 @@ Open **My fit** to compare roles against your own experience. Paste relevant ré
 
 **Autofill** contains an optional Chrome/Edge extension. Download the ZIP, extract it, open the extensions page, enable Developer mode, and choose **Load unpacked**. Save your own answers and preview the supported fields on an employer’s form.
 
-**Build application batch** groups the openings you select by fit tier. In the helper, choose **Use selected batch**, select your résumé once, and prepare the employer forms. After reviewing the ready Greenhouse forms, **Apply to ready forms** submits them in one action. Incomplete forms and other portals have links for individual follow-up. Return to the desk to sync confirmed receipts into your Applied list. Keep résumé files and individual answers on your own device.
+**Build application batch** groups the openings you select by fit tier. In the helper, choose **Use selected batch**, choose **One shared PDF** or **One PDF per role**, and prepare the employer forms. In per-role mode select the generated PDFs together. The helper pairs each supported form with its exact Conformer job ID, such as `schrdinger-8008663003.pdf`. After reviewing the ready Greenhouse forms, **Apply to ready forms** submits them in one action. Incomplete forms and other portals have links for individual follow-up. Return to the desk to sync confirmed receipts into your Applied list. Keep résumé files and individual answers on your own device.
 
 ## Data and refresh
 
