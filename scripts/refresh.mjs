@@ -69,7 +69,8 @@ export async function checkManual(job, fetchPage, now) {
     return { state: "closed", note: "Employer deadline passed." };
   }
   const response = await fetchPage(url, {
-    signal: AbortSignal.timeout(15000), headers: { Accept: "text/html" }
+    signal: AbortSignal.timeout(15000),
+    headers: { Accept: "application/json, text/html;q=0.9", "User-Agent":"Conformer open jobs monitor" }
   });
   const samePage = response.url ? new URL(response.url).pathname === new URL(url).pathname : true;
   if (samePage && url === primary && (response.status === 404 || response.status === 410)) {

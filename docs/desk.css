@@ -109,3 +109,16 @@ dialog h2{margin:0 18px 15px 0}dialog p{font-size:.96rem;line-height:1.55;margin
 @media(max-width:385px){.hero-grid{grid-template-columns:1fr}.specimen{display:none}.profile{font-size:.72rem}.brandmark{display:none}.views button{padding:.43rem}.hero-actions button{font-size:.87rem}}
 @media(min-width:386px) and (max-width:700px){.specimen img{width:102%;right:-2%}}
 @media(prefers-reduced-motion:no-preference){.role,.green,.lime,.outline,.views button{transition:background .14s,border-color .14s}}
+.batch-help{margin-top:1rem;max-width:1010px}
+#batchDialog{max-width:min(740px,96vw);width:720px;max-height:90dvh}
+.batch-tiers{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.batch-tiers label,.batch-row label{display:flex;align-items:center;gap:.55rem;cursor:pointer}
+.batch-tiers label{font-size:.9rem;font-weight:600}
+.batch-list{max-height:41vh;overflow:auto;border-block:1px solid var(--edge);margin:.7rem 0}
+.batch-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:.6rem .2rem}
+.batch-row+.batch-row{border-top:1px solid var(--edge)}
+.batch-row strong,.batch-row small{display:block}.batch-row small{color:var(--muted)}
+#detail dl>a{display:inline-block;margin:-.35rem 0 .85rem;font-size:.9rem}
+#review{max-width:1000px}#review .gap-list{padding-left:1.6rem}
+.gap-list>li{border-bottom:1px solid var(--edge);padding:1rem .5rem}.gap-list h3{font-size:1.16rem}.gap-list p{margin:.5rem 0;line-height:1.55}.gap-list details{font-size:.88rem;color:var(--muted)}.gap-list summary{cursor:pointer}
+@media(max-width:540px){.top{flex-wrap:wrap;padding:.5rem 0;gap:.4rem}.top nav{gap:.8rem}.batch-tiers{gap:.4rem}.batch-row{align-items:flex-start}}

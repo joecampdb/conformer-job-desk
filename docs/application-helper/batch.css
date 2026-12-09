@@ -1,0 +1,4 @@
+body{width:auto} main,header{padding-left:max(4vw,calc((100vw - 950px)/2));padding-right:max(4vw,calc((100vw - 950px)/2))}
+section{margin:18px 0 25px} h2{font-size:22px}button,.form-link{padding:7px 12px;border:1px solid #adc1b5;border-radius:6px;background:white;color:#1a4939;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.actions .primary{width:auto} #jobs article{display:grid;grid-template-columns:22px 1fr auto;align-items:start;gap:9px;padding:12px 5px;border-bottom:1px solid #d3dfd3}
+#jobs article small{display:block;line-height:1.55;color:#43584e;overflow-wrap:anywhere}.form-link{font-size:13px;text-decoration:none}.actions button:disabled{cursor:default}#status{font-size:15px}#resume{max-width:540px}

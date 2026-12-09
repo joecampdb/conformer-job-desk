@@ -10,6 +10,8 @@ Choose **Short forms** to find applications whose form length was checked manual
 
 **Autofill** contains an optional Chrome/Edge extension. Download the ZIP, extract it, open the extensions page, enable Developer mode, and choose **Load unpacked**. Save your own answers and preview the supported fields on an employer’s form.
 
+**Build application batch** groups the openings you select by fit tier. In the helper, choose **Use selected batch**, select your résumé once, and prepare the employer forms. After reviewing the ready Greenhouse forms, **Apply to ready forms** submits them in one action. Incomplete forms and other portals have links for individual follow-up. Return to the desk to sync confirmed receipts into your Applied list. Keep résumé files and individual answers on your own device.
+
 ## Data and refresh
 
 Six employer boards publish listings through Greenhouse or Ashby. The refresh reads the public board lists, filters for the U.S. and relevant scientific work, and reconciles jobs using their employer IDs. A failed feed retains its previous data. The [snapshot](docs/data/boards.json) includes each board’s observation date and complete set of active IDs. A successful empty board clears its previous roles.

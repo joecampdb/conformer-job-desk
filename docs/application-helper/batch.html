@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review applications · Conformer</title><link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="batch.css"><script defer src="batch.js"></script>
+</head><body><header><span class="mark" aria-hidden="true">C</span><div><div class="brand">Conformer</div><h1>Review applications</h1></div></header>
+<main><section><h2>Prepare your selected forms</h2>
+<p>Choose the résumé to attach. Preparing opens the selected Greenhouse employer pages and fills saved answers. Employers may receive attachments as soon as you add them. Other portals have direct application links below.</p>
+<label>Résumé PDF <input id="resume" type="file" accept=".pdf,application/pdf"></label>
+<div class="actions"><button id="prepare">Prepare selected forms</button><button id="recheck">Recheck open forms</button></div></section>
+<section><h2>Employers and receipts</h2><p>Review the employers, applicant and attachment below. Open any form to check the actual answers or complete a required question. One Apply click submits each checked, ready form through its employer’s submit button.</p>
+<div id="jobs"></div><div class="actions"><button id="send" class="primary" disabled>Apply to ready forms</button><button id="sync">Sync confirmed receipts to desk</button></div>
+<p id="status" role="status" aria-live="polite"></p></section></main></body></html>

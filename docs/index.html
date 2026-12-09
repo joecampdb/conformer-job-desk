@@ -9,6 +9,8 @@
   <script defer src="picks.js"></script>
   <script defer src="feeds.js"></script>
   <script defer src="snapshots.js"></script>
+  <script defer src="qualifications.js"></script>
+  <script defer src="batch.js"></script>
   <script defer src="desk.js"></script>
 </head>
 <body>
@@ -30,7 +32,7 @@
           <div class="profile"><span class="indicator"></span> Structural bioinformatics <span class="sep">/</span> MS</div>
           <h1>Molecular job desk<span>.</span></h1>
           <p>U.S. openings in molecular modeling, biophysics and scientific machine learning, ranked for an early-career applicant.</p>
-          <div class="hero-actions"><button class="lime" id="nextApply">Open next application</button><button class="outline-dark" id="refresh">Refresh listings</button></div>
+          <div class="hero-actions"><button class="lime" id="makeBatch">Build application batch</button><button class="outline-dark" id="nextApply">Open next application</button><button class="outline-dark" id="refresh">Refresh listings</button></div>
         </div>
         <figure class="specimen">
           <img src="assets/ubiquitin.png" alt="Ribbon rendering of the folded ubiquitin protein" width="720" height="450">
@@ -65,11 +67,12 @@
       <ol><li>Download and extract the ZIP on your computer.</li><li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>. Turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, and select the folder containing <code>manifest.json</code>.</li><li>Open the helper and save your contact details and the exact veteran-status answers you want to reuse.</li></ol>
       <a class="green" href="application-helper.zip" download>Download form helper</a></div>
       <div class="helper-card"><p class="kicker">On an employer’s form</p><h2>Fill, review, submit</h2><p>Use the extension on the application tab. Preview the matches, fill the recognized fields, and review the employer’s form. You control the final submission.</p><p>Veteran status and protected-veteran status have separate settings. The helper leaves unfamiliar wording and existing answers for you to review. Your saved answers stay in this browser profile.</p><p>After submitting, return to the desk and choose <strong>Mark applied &amp; next</strong>.</p></div></div>
+      <div class="helper-card batch-help"><h2>Submit a batch</h2><p>Choose <strong>Build application batch</strong> on the desk. Select the fit tiers and roles, then open the helper on that desk and choose <strong>Use selected batch</strong>. In the batch window, select your current PDF résumé once. Check and prepare forms, finish any employer questions, then click <strong>Apply to ready forms</strong> to submit the ready Greenhouse applications together. Other portals have direct application links.</p></div>
     </section>
   </main>
   <footer class="wrap"><span>Conformer</span><span>Your queue is saved in this browser.</span></footer>
   <dialog id="rankDialog"><button class="dialog-close" id="closeRank" aria-label="Close">×</button><h2>How ranking works</h2>
-    <p>Featured postings are ranked by degree access, required experience, and the work involved. A structural bioinformatics MS is the starting profile. Years of professional experience are assessed separately.</p>
+    <p>We reviewed each featured posting and ranked it by degree access, required experience, and the work you would actually do. A structural bioinformatics MS is the starting profile. Years of professional experience are assessed separately.</p>
     <dl><dt>Prioritize</dt><dd>The degree route is accessible and the role offers relevant work. Check its specific skills and terms.</dd><dt>Check requirements</dt><dd>The scientific fit is promising. A work sample, experience threshold or unreviewed requirement could decide eligibility.</dd><dt>Stretch</dt><dd>The posting asks for an advanced research record, a PhD, or substantial experience.</dd></dl>
     <p>Fresh feed matches follow reviewed picks within each level. Every opening links to the employer. Saving or opening an application keeps it in your queue until you mark it applied or pass.</p></dialog>
   <div id="notice" role="status" aria-live="polite" hidden></div>

@@ -26,6 +26,24 @@ main document, including native selects, radios and some accessible
 comboboxes. If a form is embedded in another site, open the employer's
 application in its own tab. Complete unusual questions manually.
 
+Send a selected batch
+
+1. On the Conformer job desk, open the batch dialog and select the roles.
+   Click the browser extension and choose Use selected batch.
+2. In the extension's review tab choose your résumé PDF and Prepare selected
+   forms. Grant Greenhouse access if you want to use its hosted forms.
+   The browser opens each selected, supported application. An employer may
+   receive your attachment during this preparation step.
+3. Use Review form to check the actual answers and resolve employer questions.
+   After manual edits click Recheck open forms. Other ATS portals open via a
+   direct link and use their normal application process.
+4. Review the listed employers, applicant and filename. Click Apply to the
+   ready forms once. Conformer activates each employer's own submit button.
+   Successful receipts stay in this browser profile. An uncertain attempt
+   is held to prevent a duplicate. Recheck the open forms for a delayed
+   receipt, or verify with the employer. Sync confirmed receipts to desk
+   updates your application history on the original job desk tab.
+
 Saved answers stay in this browser profile. To remove one, clear its input
 or choose "Leave for me" and save. Uninstalling the extension deletes its
 saved answers. Keep the extracted folder in place while using the extension.

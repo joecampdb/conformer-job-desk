@@ -26,3 +26,20 @@ test("a generic portal shell is unconfirmed and an explicit dated closure is clo
   assert.equal((await checkManual(job,portal,now)).state,"unconfirmed");
   assert.equal((await checkManual({...job,deadline:"2026-12-07"},portal,now)).state,"closed");
 });
+test("a matching employer record can explicitly close a Scripps opportunity", async () => {
+  const job = {id:"scripps-resea005408",url:"https://example.org/details"};
+  const closed = () => Promise.resolve(new Response('<script>var info={"title":"Computational Peptide Chemistry","OpportunityIsClosed":true};</script>'));
+  assert.equal((await checkManual(job,closed,Date.now())).state,"closed");
+});
+test("a feed outage cannot overwrite a newer valid cached snapshot", async () => {
+  globalThis.window = {};
+  await import("../docs/feeds.js");
+  await import("../docs/snapshots.js");
+  const source = window.ConformerFeeds.sources[0];
+  const older = {date:"2026-12-08",at:100,items:[],keys:[]};
+  const newer = {...older,at:200};
+  const bad = {...older,at:300,items:[{id:source.id+"-5",source:source.id,url:"https://example.org/5",title:"Other"}]};
+  const merge = window.ConformerSnapshots.merge;
+  assert.equal(merge({[source.id]:newer},{[source.id]:older})[source.id],newer);
+  assert.equal(merge({[source.id]:newer},{[source.id]:bad})[source.id],newer);
+});

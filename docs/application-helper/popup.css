@@ -29,3 +29,4 @@ input:not([type=checkbox]), select { margin-top: 2px; padding: 6px 7px; width: 1
 #matches small { display: block; color: #537061; overflow-wrap: anywhere; }
 #fill { margin-top: 8px; }
 [hidden] { display: none !important; }
+#use-batch { margin: 10px 0 2px; width:100%; border:1px solid #9bb6a6; background:#edf5ed; color:#20523e; border-radius:6px; }

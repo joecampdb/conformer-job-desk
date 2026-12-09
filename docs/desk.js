@@ -4,6 +4,8 @@
   const bands = ["Prioritize", "Check requirements", "Stretch"];
   const picks = window.CONFORMER_PICKS;
   const feeds = window.ConformerFeeds;
+  const review = window.ConformerReview;
+  const snapshots = window.ConformerSnapshots;
   const trackerKey = "conformer-application-tracker-v1";
   const feedKey = "conformer-employer-feeds-v1";
   const mobile = window.matchMedia("(max-width:700px)");
@@ -18,7 +20,9 @@
       return value && typeof value === "object" && !Array.isArray(value) ? value : {};
     } catch { return {}; }
   }
-  let tracker = stored(trackerKey), cache = stored(feedKey), manual = {};
+  let tracker = stored(trackerKey), cache = snapshots.merge(window.CONFORMER_SEED,stored(feedKey));
+  const manualKey = "conformer-manual-status-v1";
+  let manual = stored(manualKey);
   function persist(key, value) {
     try { localStorage.setItem(key, JSON.stringify(value)); }
     catch { storageWarning = true; notice("Browser storage is unavailable. Changes will last only for this session."); }
@@ -70,7 +74,9 @@
       const batch = cache[job.source], observed = Array.isArray(batch?.keys);
       const missing = observed && !batch.keys.includes(jobKey(job));
       const expired = job.deadline && today > job.deadline;
-      byId.set(job.id,{ ...job, reviewed, closed:Boolean(missing || expired || retained || manual[job.id]?.state === "closed"),
+      const status = job.source === "manual" ? manual[job.id] : null;
+      byId.set(job.id,{ ...job,...review?.rank(job), reviewed, listingState:status?.state,
+        closed:Boolean(missing || expired || retained || status?.state === "closed"),
         listed:observed && !missing ? batch.date : "", order:byId.size });
     }
     picks.forEach(job => add(job,true));
@@ -82,6 +88,7 @@
       if (item?.job && !byId.has(item.job.id)) add(item.job,false,true);
     }
     return Array.from(byId.values()).sort((a,b) => bands.indexOf(a.band) - bands.indexOf(b.band)
+      || (a.personalRank ?? Infinity) - (b.personalRank ?? Infinity)
       || Number(b.reviewed) - Number(a.reviewed) || a.order - b.order);
   }
   function inView(job, list) {
@@ -104,7 +111,7 @@
     // Read again before merging so other open tabs' recent actions are retained.
     const state = storageWarning ? tracker : stored(trackerKey);
     const clean = { ...job };
-    for (const field of ["reviewed","closed","listed","order"]) delete clean[field];
+    for (const field of ["reviewed","closed","listed","order","personalRank","listingState"]) delete clean[field];
     tracker = { ...state, [job.id]:{...state[job.id],...update,job:clean} };
     persist(trackerKey,tracker);
   }
@@ -149,6 +156,8 @@
     chips.append(badge(job));
     if (job.effort === "Short form") chips.append(el("span","Short form","state"));
     if (job.closed) chips.append(el("span","Listing ended","state"));
+    else if (job.listingState === "unconfirmed") chips.append(el("span","Recheck listing","state"));
+    if (review && !job.personalRank) chips.append(el("span","Awaiting résumé review","state"));
     if (state.opened && !state.stage) chips.append(el("span","Opened","state"));
     if (state.saved && view === "queue") chips.append(el("span","Saved","state"));
     middle.append(el("div",job.company,"company"),heading,el("p",job.location,"location"),chips);
@@ -173,11 +182,16 @@
     head.append(el("div",job.company,"company"),el("h2",job.title),el("p",job.location,"location"));
     const body = el("div",null,"detail-body"), fields = el("dl",null,"detail-fields");
     function field(name,value) { if (value) fields.append(el("dt",name),el("dd",value)); }
-    field("Why it fits",job.why);
-    field("What they ask for",job.requirement);
-    field("Work sample to lead with",job.signal);
+    if (!review?.details(job,field,fields)) {
+      const audited = window.CONFORMER_AUDIT?.[job.id];
+      field("The work",audited?.work || job.why);
+      field("What they ask for",audited?.required || job.requirement);
+      field("Preferred qualifications",audited?.preferred);
+      field("Posting notes",audited?.limitation);
+      field("Work sample to lead with",job.signal);
+    }
+    if (job.source === "manual" && manual[job.id]) field("Listing check",manual[job.id].note);
     field("Application effort",job.effortNote);
-    if (manual[job.id]) field("Automated page check", manual[job.id].note);
     if (job.pay) field("Employer-listed pay",job.pay);
     const meta = el("div",null,"meta");
     meta.append(el("span",(job.reviewed ? "Requirements reviewed " : "Feed checked ") + day(job.checked)));
@@ -261,7 +275,7 @@
       if (!Array.isArray(items.listedKeys)) throw new Error("Incomplete job board");
       return { items:[...items],keys:items.listedKeys,date:dateKey(),at:Date.now() };
     }));
-    if (!storageWarning) cache = window.ConformerSnapshots.merge(cache,stored(feedKey));
+    if (!storageWarning) cache = snapshots.merge(cache,stored(feedKey));
     let succeeded = 0;
     results.forEach((result,index) => {
       const id = feeds.sources[index].id;
@@ -279,8 +293,9 @@
   }
   function page() {
     const requested = location.hash.slice(1);
-    const name = ["sources","helper"].includes(requested) ? requested : "desk";
-    for (const id of ["desk","sources","helper"]) $(id).hidden = id !== name;
+    const pages = ["desk","sources","helper",...(review ? ["review"] : [])];
+    const name = pages.includes(requested) ? requested : "desk";
+    for (const id of pages) $(id).hidden = id !== name;
     $("hero").hidden = name !== "desk";
     document.querySelectorAll("[data-page]").forEach(node => {
       if (node.dataset.page === name) node.setAttribute("aria-current","page");
@@ -290,8 +305,25 @@
   document.querySelectorAll("[data-view]").forEach(node=>node.addEventListener("click",()=>{
     view = node.dataset.view; selected = ""; render();
   }));
+  document.addEventListener("conformer:confirmed",event=>{
+    if (!Array.isArray(event.detail)) return;
+    const current = new Map(collect().map(job=>[job.id,job]));
+    let added = 0;
+    for (const receipt of event.detail) {
+      const job = current.get(receipt?.id);
+      if (!job || tracker[job.id]?.stage === "applied") continue;
+      const url = external(receipt.url);
+      if (!url) continue;
+      const expected = new URL(job.url), received = new URL(url);
+      if (expected.hostname !== "job-boards.greenhouse.io" || expected.origin !== received.origin || expected.pathname !== received.pathname) continue;
+      changeState(job,{stage:"applied",changed:dateKey()}); added++;
+    }
+    render();
+    notice(added ? "Recorded " + added + " confirmed application" + (added===1?".":"s.") : "No new confirmed applications to record.");
+  });
   $("search").addEventListener("input",render); $("fit").addEventListener("change",render);
   $("refresh").addEventListener("click",()=>refresh()); $("refreshSources").addEventListener("click",()=>refresh());
+  $("makeBatch").addEventListener("click",()=>window.ConformerBatch.open(collect().filter(j=>inView(j,"queue")),application));
   $("nextApply").addEventListener("click",()=>{
     const next = visible.find(job=>!job.closed && !tracker[job.id]?.opened);
     if (next) application(next,"Apply").click();
@@ -301,22 +333,29 @@
   window.addEventListener("hashchange",page);
   window.addEventListener("storage",event=>{
     if (event.key === trackerKey) tracker = stored(trackerKey);
-    if (event.key === feedKey) cache = stored(feedKey);
+    if (event.key === feedKey) cache = snapshots.merge(cache,stored(feedKey));
+    if (event.key === manualKey) manual = stored(manualKey);
     render(); renderSources();
   });
   mobile.addEventListener("change",render);
-  page(); render(); renderSources();
-  async function readSnapshot() {
-    const [boards,statuses] = await Promise.allSettled([
-      window.ConformerSnapshots.load("data/boards.json"), window.ConformerSnapshots.loadManual("data/manual.json")
-    ]);
-    if (boards.status === "fulfilled") {
-      cache = window.ConformerSnapshots.merge(cache,boards.value);
+  async function checkSnapshots() {
+    const url = new URL(document.querySelector('meta[name="conformer-snapshot"]')?.content || "data/boards.json",location.href);
+    const results = await Promise.allSettled([snapshots.load(url),snapshots.loadManual(new URL("manual.json",url))]);
+    if (results[0].status === "fulfilled") {
+      cache = snapshots.merge(cache,results[0].value);
       persist(feedKey,cache);
     }
-    if (statuses.status === "fulfilled") manual = statuses.value;
+    if (results[1].status === "fulfilled") {
+      for (const [id,value] of Object.entries(results[1].value)) {
+        if (!manual[id] || value.at >= manual[id].at) manual[id] = value;
+      }
+      persist(manualKey,manual);
+    }
     render(); renderSources();
-    if (feeds.sources.some(source => Date.now() - (cache[source.id]?.at || 0) > 2*24*60*60*1000)) refresh(false);
+    if (feeds.sources.some(source => Date.now() - (cache[source.id]?.at || 0) > 6*60*60*1000)) refresh(false);
   }
-  readSnapshot();
+  review?.mount();
+  page(); render(); renderSources(); checkSnapshots();
+  setInterval(()=>{ if (!document.hidden) checkSnapshots(); },6*60*60*1000);
+  document.addEventListener("visibilitychange",()=>{ if (!document.hidden) checkSnapshots(); });
 })();

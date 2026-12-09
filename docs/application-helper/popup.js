@@ -36,6 +36,24 @@ async function run(action) {
 
 el("show-form").onclick = () => showProfile(false);
 el("show-profile").onclick = () => showProfile(true);
+el("use-batch").onclick = async () => {
+  try {
+    const [desk] = await chrome.tabs.query({active:true,currentWindow:true});
+    const [selection] = await chrome.scripting.executeScript({target:{tabId:desk.id},func:() => ({
+      jobs:Array.from(document.querySelectorAll("#batchDialog[open] input[data-batch-id]:checked"), box => ({
+        id:box.dataset.batchId, company:box.dataset.company, title:box.dataset.title, url:box.dataset.url
+      })), origin:location.origin, path:location.pathname
+    })});
+    const {jobs,origin,path} = selection.result;
+    if (!jobs.length) throw Error("No selection");
+    const id = crypto.randomUUID();
+    await chrome.storage.session.set({["batch/"+id]:{jobs,origin,path,tabId:desk.id}});
+    await chrome.tabs.create({url:chrome.runtime.getURL("batch.html")+"#"+id});
+    window.close();
+  } catch {
+    status.textContent = "Open the batch dialog in Conformer, select your roles, then use this button on that same tab.";
+  }
+};
 form.onsubmit = async event => {
   event.preventDefault();
   const values = {};
