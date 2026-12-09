@@ -8,6 +8,8 @@ Conformer ranks U.S. molecular modeling, computational biophysics, protein desig
 
 Choose **Short forms** to find applications whose form length was checked manually. Save relevant roles, open applications, and mark each one applied after submitting to the employer. Your tracking history stays in this browser.
 
+Open **My fit** to compare roles against your own experience. Paste relevant résumé evidence, list one work sample per line, and optionally select a completed degree. **Save and rank** uses those entries in this browser to compare job requirements, suggest a work sample and flag missing evidence. **Clear saved profile** restores the general ranking. The comparison runs on the device and the résumé text and projects stay out of the shared site and repository.
+
 **Autofill** contains an optional Chrome/Edge extension. Download the ZIP, extract it, open the extensions page, enable Developer mode, and choose **Load unpacked**. Save your own answers and preview the supported fields on an employer’s form.
 
 **Build application batch** groups the openings you select by fit tier. In the helper, choose **Use selected batch**, select your résumé once, and prepare the employer forms. After reviewing the ready Greenhouse forms, **Apply to ready forms** submits them in one action. Incomplete forms and other portals have links for individual follow-up. Return to the desk to sync confirmed receipts into your Applied list. Keep résumé files and individual answers on your own device.

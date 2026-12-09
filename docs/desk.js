@@ -69,14 +69,17 @@
   }
   function collect() {
     const byId = new Map(), today = dateKey();
+    review?.begin?.();
     function add(job,reviewed,retained = false) {
       if (!job?.id || !external(job.url) || byId.has(job.id)) return;
       const batch = cache[job.source], observed = Array.isArray(batch?.keys);
       const missing = observed && !batch.keys.includes(jobKey(job));
       const expired = job.deadline && today > job.deadline;
       const status = job.source === "manual" ? manual[job.id] : null;
-      byId.set(job.id,{ ...job,...review?.rank(job), reviewed, listingState:status?.state,
-        closed:Boolean(missing || expired || retained || status?.state === "closed"),
+      const closed = Boolean(missing || expired || retained || status?.state === "closed");
+      const ranked = closed ? null : review?.rank(job);
+      byId.set(job.id,{ ...job,...ranked, reviewed, listingState:status?.state,
+        closed,
         listed:observed && !missing ? batch.date : "", order:byId.size });
     }
     picks.forEach(job => add(job,true));
@@ -157,7 +160,7 @@
     if (job.effort === "Short form") chips.append(el("span","Short form","state"));
     if (job.closed) chips.append(el("span","Listing ended","state"));
     else if (job.listingState === "unconfirmed") chips.append(el("span","Recheck listing","state"));
-    if (review && !job.personalRank) chips.append(el("span","Awaiting résumé review","state"));
+    if (review && !review.hidePendingBadge && !job.personalRank) chips.append(el("span","Awaiting résumé review","state"));
     if (state.opened && !state.stage) chips.append(el("span","Opened","state"));
     if (state.saved && view === "queue") chips.append(el("span","Saved","state"));
     middle.append(el("div",job.company,"company"),heading,el("p",job.location,"location"),chips);
