@@ -1,0 +1,31 @@
+:root { color-scheme: light; font: 15px/1.45 "Segoe UI", sans-serif; color: #142724; background: #f8faf8; }
+* { box-sizing: border-box; }
+body { width: 360px; margin: 0; }
+header { display: flex; gap: 11px; align-items: center; padding: 17px 20px; background: #153a34; color: white; }
+.mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; background: #ccf5b2; color: #12392f; font-size: 25px; font-weight: 800; }
+.brand { color: #c1e2d3; font-size: 12px; letter-spacing: .04em; }
+h1 { font-size: 21px; line-height: 1.2; margin: 1px 0 0; }
+main { padding: 15px 18px 18px; }
+nav { display: flex; gap: 3px; padding: 3px; border: 1px solid #c9d6cf; border-radius: 9px; background: #edf2ef; }
+button, input, select { font: inherit; }
+button { cursor: pointer; min-height: 36px; }
+nav button { width: 50%; border: 0; border-radius: 6px; background: transparent; color: #3e514a; }
+nav [aria-pressed="true"] { background: #fff; color: #153a34; box-shadow: 0 1px 4px #153a341a; font-weight: 650; }
+.primary { width: 100%; color: #fff; padding: 8px 13px; border: 0; border-radius: 7px; background: #17654e; font-weight: 650; }
+.primary:hover { background: #135440; }
+button:disabled { cursor: default; opacity: .6; }
+:focus-visible { outline: 3px solid #368e85; outline-offset: 2px; }
+p { margin: 12px 0; }
+fieldset { min-width: 0; padding: 0; margin: 0 0 13px; border: 0; }
+legend { padding: 0; margin-bottom: 4px; font-weight: 700; }
+label { display: block; margin: 6px 0; font-size: 14px; }
+input:not([type=checkbox]), select { margin-top: 2px; padding: 6px 7px; width: 100%; min-height: 32px; border-radius: 5px; background: white; border: 1px solid #b9c8c1; }
+.pair { display: flex; gap: 10px; }
+.pair label { width: 50%; }
+.hint, #status { color: #3e554b; font-size: 13px; }
+#status:empty { display: none; }
+#matches label { display: grid; grid-template-columns: 17px 1fr; gap: 8px; align-items: start; padding: 7px 0; border-bottom: 1px solid #e0e8e3; }
+#matches input { margin: 4px 0; accent-color: #17654e; }
+#matches small { display: block; color: #537061; overflow-wrap: anywhere; }
+#fill { margin-top: 8px; }
+[hidden] { display: none !important; }

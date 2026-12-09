@@ -1,0 +1,50 @@
+{
+  "wistar-1097": {
+    "state": "unconfirmed",
+    "note": "Employer portal requires a manual check.",
+    "at": 1796785730676,
+    "lastConfirmed": null
+  },
+  "scripps-resea005408": {
+    "state": "unconfirmed",
+    "note": "Employer portal requires a manual check.",
+    "at": 1796785730676,
+    "lastConfirmed": null
+  },
+  "ut-austin-49223": {
+    "state": "unconfirmed",
+    "note": "Employer portal requires a manual check.",
+    "at": 1796785730676,
+    "lastConfirmed": null
+  },
+  "desres-909": {
+    "state": "listed",
+    "note": "Employer lists the application link for this requisition.",
+    "at": 1796785730676,
+    "lastConfirmed": 1796785730676
+  },
+  "rutgers-26fa0971": {
+    "state": "listed",
+    "note": "Employer page shows the requisition and an application action.",
+    "at": 1796785730676,
+    "lastConfirmed": 1796785730676
+  },
+  "promega-4401": {
+    "state": "unconfirmed",
+    "note": "Employer page matched. Verify availability on the form.",
+    "at": 1796785730676,
+    "lastConfirmed": null
+  },
+  "az-r261783": {
+    "state": "unconfirmed",
+    "note": "Employer portal requires a manual check.",
+    "at": 1796785730676,
+    "lastConfirmed": null
+  },
+  "takeda-r0187096": {
+    "state": "listed",
+    "note": "Employer page shows the requisition and an application action.",
+    "at": 1796785730676,
+    "lastConfirmed": 1796785730676
+  }
+}

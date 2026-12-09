@@ -1,0 +1,322 @@
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const bands = ["Prioritize", "Check requirements", "Stretch"];
+  const picks = window.CONFORMER_PICKS;
+  const feeds = window.ConformerFeeds;
+  const trackerKey = "conformer-application-tracker-v1";
+  const feedKey = "conformer-employer-feeds-v1";
+  const mobile = window.matchMedia("(max-width:700px)");
+  const startingView = new URLSearchParams(location.search).get("view") === "short" ? "short" : "queue";
+  let selected = "", view = startingView, refreshing = false, queues = [], visible = [];
+  let lastNotice, storageWarning = false;
+  const issues = new Map();
+
+  function stored(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "{}");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch { return {}; }
+  }
+  let tracker = stored(trackerKey), cache = stored(feedKey), manual = {};
+  function persist(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch { storageWarning = true; notice("Browser storage is unavailable. Changes will last only for this session."); }
+  }
+  function notice(message) {
+    clearTimeout(lastNotice);
+    $("notice").textContent = message;
+    $("notice").hidden = false;
+    lastNotice = setTimeout(() => { $("notice").hidden = true; }, 6500);
+  }
+  function day(value) {
+    return new Date(value + "T12:00:00").toLocaleDateString(undefined, { month:"short", day:"numeric", year:"numeric" });
+  }
+  function dateKey() {
+    const now = new Date();
+    return [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+  }
+  function external(value) {
+    try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : ""; }
+    catch { return ""; }
+  }
+  function el(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value != null) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+  function button(label, style, action) {
+    const node = el("button", label, style);
+    node.type = "button";
+    node.addEventListener("click", action);
+    return node;
+  }
+  function link(label,url,style) {
+    const node = el("a", label, style);
+    node.href = external(url); node.target = "_blank"; node.rel = "noopener noreferrer";
+    return node;
+  }
+  function jobKey(job) {
+    if (job.source === "manual") return job.id;
+    const path = new URL(job.listing || job.url).pathname.split("/").filter(Boolean);
+    if (["apply","application"].includes(path[path.length-1])) path.pop();
+    return path[path.length-1];
+  }
+  function collect() {
+    const byId = new Map(), today = dateKey();
+    function add(job,reviewed,retained = false) {
+      if (!job?.id || !external(job.url) || byId.has(job.id)) return;
+      const batch = cache[job.source], observed = Array.isArray(batch?.keys);
+      const missing = observed && !batch.keys.includes(jobKey(job));
+      const expired = job.deadline && today > job.deadline;
+      byId.set(job.id,{ ...job, reviewed, closed:Boolean(missing || expired || retained || manual[job.id]?.state === "closed"),
+        listed:observed && !missing ? batch.date : "", order:byId.size });
+    }
+    picks.forEach(job => add(job,true));
+    for (const src of feeds.sources) {
+      const batch = cache[src.id];
+      if (Array.isArray(batch?.items)) batch.items.forEach(job => add(job,false));
+    }
+    for (const item of Object.values(tracker)) {
+      if (item?.job && !byId.has(item.job.id)) add(item.job,false,true);
+    }
+    return Array.from(byId.values()).sort((a,b) => bands.indexOf(a.band) - bands.indexOf(b.band)
+      || Number(b.reviewed) - Number(a.reviewed) || a.order - b.order);
+  }
+  function inView(job, list) {
+    const item = tracker[job.id] || {};
+    if (list === "applied" || list === "dismissed") return item.stage === list;
+    if (item.stage === "applied" || item.stage === "dismissed") return false;
+    if (list === "short") return !job.closed && job.effort === "Short form";
+    return list === "saved" ? item.saved : !job.closed;
+  }
+  function matching(list) {
+    const query = $("search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const fit = $("fit").value;
+    return queues.filter(job => {
+      if (!inView(job,list) || (fit && job.band !== fit)) return false;
+      const haystack = [job.company,job.title,job.location,job.discipline,job.why,job.requirement].join(" ").toLowerCase();
+      return query.every(word => haystack.includes(word));
+    });
+  }
+  function changeState(job, update) {
+    // Read again before merging so other open tabs' recent actions are retained.
+    const state = storageWarning ? tracker : stored(trackerKey);
+    const clean = { ...job };
+    for (const field of ["reviewed","closed","listed","order"]) delete clean[field];
+    tracker = { ...state, [job.id]:{...state[job.id],...update,job:clean} };
+    persist(trackerKey,tracker);
+  }
+  function badge(job) { return el("span",job.band,"band " + ["first","check","stretch"][bands.indexOf(job.band)]); }
+  function openRecord(job) {
+    selected = job.id;
+    if (!tracker[job.id]?.opened) changeState(job,{opened:dateKey()});
+    render();
+  }
+  function application(job,label,style) {
+    const target = new URL(job.url);
+    if (target.hostname === "job-boards.greenhouse.io") target.hash = "application-form";
+    if (target.hostname === "jobs.ashbyhq.com" && !target.pathname.endsWith("/application")) {
+      target.pathname = target.pathname.replace(/\/$/,"") + "/application";
+    }
+    const node = link(label,target.href,style);
+    node.setAttribute("aria-label",label + " — " + job.title + " at " + job.company);
+    node.addEventListener("click",() => setTimeout(() => openRecord(job),0));
+    node.addEventListener("auxclick",event => { if (event.button === 1) setTimeout(() => openRecord(job),0); });
+    return node;
+  }
+  function pickJob(job,focusDetail) {
+    selected = job.id; render();
+    if (focusDetail) {
+      const detail = $("detail");
+      detail.tabIndex = -1;
+      detail.focus({preventScroll:true});
+      if (mobile.matches) detail.scrollIntoView({block:"nearest"});
+    }
+  }
+  function role(job,index) {
+    const row = el("article",null,"role" + (job.id === selected ? " selected" : ""));
+    row.dataset.job = job.id;
+    const order = el("span",String(index+1).padStart(2,"0"),"order");
+    order.setAttribute("aria-label","Rank " + (index+1));
+    const middle = el("div");
+    const heading = el("h3");
+    const title = button(job.title,"role-pick",() => pickJob(job,true));
+    title.setAttribute("aria-controls","detail"); title.setAttribute("aria-pressed",String(job.id === selected));
+    heading.append(title);
+    const chips = el("div",null,"chips"), state = tracker[job.id] || {};
+    chips.append(badge(job));
+    if (job.effort === "Short form") chips.append(el("span","Short form","state"));
+    if (job.closed) chips.append(el("span","Listing ended","state"));
+    if (state.opened && !state.stage) chips.append(el("span","Opened","state"));
+    if (state.saved && view === "queue") chips.append(el("span","Saved","state"));
+    middle.append(el("div",job.company,"company"),heading,el("p",job.location,"location"),chips);
+    row.append(order,middle);
+    if (!job.closed && state.stage !== "applied") row.append(application(job,"Apply","row-apply"));
+    return row;
+  }
+  function advance(job,stage) {
+    const next = visible[visible.findIndex(item => item.id === job.id)+1];
+    changeState(job,{stage,changed:dateKey()});
+    selected = next?.id || "";
+    render();
+    notice(stage === "applied" ? (visible.length ? "Moved to Applied. Your next role is selected." : "Moved to Applied.") : stage === "dismissed" ? "Moved to Passed." : "Application status cleared.");
+  }
+  function renderDetail(job) {
+    const detail = $("detail");
+    detail.replaceChildren();
+    if (!job) { detail.hidden = true; return; }
+    detail.hidden = false;
+    const state = tracker[job.id] || {};
+    const head = el("div",null,"detail-head");
+    head.append(el("div",job.company,"company"),el("h2",job.title),el("p",job.location,"location"));
+    const body = el("div",null,"detail-body"), fields = el("dl",null,"detail-fields");
+    function field(name,value) { if (value) fields.append(el("dt",name),el("dd",value)); }
+    field("Why it fits",job.why);
+    field("What they ask for",job.requirement);
+    field("Work sample to lead with",job.signal);
+    field("Application effort",job.effortNote);
+    if (manual[job.id]) field("Automated page check", manual[job.id].note);
+    if (job.pay) field("Employer-listed pay",job.pay);
+    const meta = el("div",null,"meta");
+    meta.append(el("span",(job.reviewed ? "Requirements reviewed " : "Feed checked ") + day(job.checked)));
+    if (job.reviewed && job.listed) meta.append(document.createTextNode(" · Listed " + day(job.listed)));
+    if (job.deadline) meta.append(document.createTextNode(" · Closes " + day(job.deadline)));
+    meta.append(document.createTextNode(" · "),link("Employer posting", job.listing || job.url));
+    if (job.labProfile) meta.append(document.createTextNode(" · "),link("Lab profile",job.labProfile));
+    const actions = el("div",null,"detail-actions");
+    if (job.closed) actions.append(el("span","Listing ended","state"));
+    else if (!state.stage) actions.append(application(job,state.opened ? "Reopen application" : "Open application","green"));
+    if (!state.stage) {
+      actions.append(button(state.saved ? "Unsave role" : "Save role","outline",()=>{
+        changeState(job,{saved:!state.saved}); render();
+      }));
+    }
+    const stages = el("div",null,"stage-actions");
+    if (state.stage) {
+      stages.append(el("span",(state.stage === "applied" ? "Applied" : "Passed") + (state.changed ? " " + day(state.changed) : ""),"meta"),
+        button("Return to queue","text-button",()=>advance(job,null)));
+    } else {
+      stages.append(button("Mark applied & next","text-button",()=>advance(job,"applied")),
+        button("Pass","text-button",()=>advance(job,"dismissed")));
+    }
+    body.append(fields,actions,meta,stages);
+    detail.append(head,body);
+  }
+  function render() {
+    queues = collect();
+    document.querySelectorAll("[data-view]").forEach(node => {
+      node.setAttribute("aria-pressed",String(node.dataset.view === view));
+      node.querySelector("b").textContent = queues.filter(job => inView(job,node.dataset.view)).length;
+    });
+    visible = matching(view);
+    if (!visible.some(job => job.id === selected)) selected = visible[0]?.id || "";
+    const detail = $("detail"), list = $("jobs");
+    document.querySelector(".desk-grid").append(detail);
+    detail.classList.remove("mobile-detail");
+    list.replaceChildren();
+    const active = visible.find(job => job.id === selected);
+    visible.forEach((job,i) => {
+      list.append(role(job,i));
+      if (job.id === selected && mobile.matches) { list.append(detail); detail.classList.add("mobile-detail"); }
+    });
+    if (!visible.length) {
+      const msg = $("search").value || $("fit").value ? "No roles match these filters. Clear the search or choose All fit levels." :
+        {queue:"Your queue is clear. Refresh listings or explore Sources.",short:"No remaining roles with a verified short form.",saved:"Select Save role on an opening to keep it here.",applied:"After you submit an application, mark it applied to track it here.",dismissed:"Roles you pass on will appear here."}[view];
+      list.append(el("p",msg,"empty"));
+    }
+    $("matchCount").textContent = visible.length + (visible.length === 1 ? " opening" : " openings");
+    $("nextApply").disabled = !["queue","short","saved"].includes(view) || !visible.some(job => !job.closed && !tracker[job.id]?.opened);
+    renderDetail(active);
+  }
+  const additional = [
+    ["AstraZeneca","Search US R&D and AI roles","https://careers.astrazeneca.com/search-jobs"],
+    ["Takeda","Search US discovery and research roles","https://jobs.takeda.com/en/search-jobs"],
+    ["D. E. Shaw Research","Current openings in molecular simulation and scientific data","https://www.deshawresearch.com/current-opportunities.html"],
+    ["Radical Numerics","Biological AI and technical research openings","https://www.radicalnumerics.ai/join-us"],
+    ["LinkedIn Jobs","US molecular modeling roles posted in the past week","https://www.linkedin.com/jobs/search/?keywords=molecular%20modeling&location=United%20States&f_TPR=r604800"],
+    ["LinkedIn Jobs","US structural bioinformatics roles posted in the past week","https://www.linkedin.com/jobs/search/?keywords=structural%20bioinformatics&location=United%20States&f_TPR=r604800"]
+  ];
+  function sourceCard(name,status,label,url) {
+    const card = el("article",null,"source-card");
+    card.append(el("h3",name),el("p",status,"muted"),link(label,url)); return card;
+  }
+  function renderSources() {
+    const nodes = feeds.sources.map(source => {
+      const batch = cache[source.id], problem = issues.get(source.id);
+      const date = batch ? "Last success " + day(batch.date) + " · " + batch.items.length + " feed matches." : "Ready to refresh.";
+      return sourceCard(source.company,problem ? "Refresh unavailable. " + date : date,"Employer board",source.url);
+    });
+    $("feedList").replaceChildren(...nodes);
+    $("searchLinks").replaceChildren(...additional.map(([name,note,url])=>sourceCard(name,note,"Open search",url)));
+    $("sourceSummary").textContent = feeds.sources.length + " public employer feeds. Individually researched postings show their own review dates.";
+  }
+  async function refresh(announce = true) {
+    if (refreshing) return;
+    refreshing = true;
+    for (const node of [$("refresh"),$("refreshSources")]) { node.disabled = true; node.textContent = "Refreshing…"; }
+    const results = await Promise.allSettled(feeds.sources.map(async source => {
+      const items = await feeds.refresh(source);
+      if (!Array.isArray(items.listedKeys)) throw new Error("Incomplete job board");
+      return { items:[...items],keys:items.listedKeys,date:dateKey(),at:Date.now() };
+    }));
+    if (!storageWarning) cache = window.ConformerSnapshots.merge(cache,stored(feedKey));
+    let succeeded = 0;
+    results.forEach((result,index) => {
+      const id = feeds.sources[index].id;
+      if (result.status === "fulfilled") { cache[id] = result.value; issues.delete(id); succeeded++; }
+      else issues.set(id,true);
+    });
+    if (succeeded) persist(feedKey,cache);
+    refreshing = false;
+    for (const node of [$("refresh"),$("refreshSources")]) { node.disabled = false; node.textContent = "Refresh listings"; }
+    render(); renderSources();
+    if (announce || succeeded !== results.length) {
+      const info = succeeded === results.length ? "Employer feeds refreshed." : succeeded + " of " + results.length + " feeds refreshed. Previous listings are retained for unavailable boards.";
+      notice(info);
+    }
+  }
+  function page() {
+    const requested = location.hash.slice(1);
+    const name = ["sources","helper"].includes(requested) ? requested : "desk";
+    for (const id of ["desk","sources","helper"]) $(id).hidden = id !== name;
+    $("hero").hidden = name !== "desk";
+    document.querySelectorAll("[data-page]").forEach(node => {
+      if (node.dataset.page === name) node.setAttribute("aria-current","page");
+      else node.removeAttribute("aria-current");
+    });
+  }
+  document.querySelectorAll("[data-view]").forEach(node=>node.addEventListener("click",()=>{
+    view = node.dataset.view; selected = ""; render();
+  }));
+  $("search").addEventListener("input",render); $("fit").addEventListener("change",render);
+  $("refresh").addEventListener("click",()=>refresh()); $("refreshSources").addEventListener("click",()=>refresh());
+  $("nextApply").addEventListener("click",()=>{
+    const next = visible.find(job=>!job.closed && !tracker[job.id]?.opened);
+    if (next) application(next,"Apply").click();
+  });
+  $("rankInfo").addEventListener("click",()=>$("rankDialog").showModal());
+  $("closeRank").addEventListener("click",()=>$("rankDialog").close());
+  window.addEventListener("hashchange",page);
+  window.addEventListener("storage",event=>{
+    if (event.key === trackerKey) tracker = stored(trackerKey);
+    if (event.key === feedKey) cache = stored(feedKey);
+    render(); renderSources();
+  });
+  mobile.addEventListener("change",render);
+  page(); render(); renderSources();
+  async function readSnapshot() {
+    const [boards,statuses] = await Promise.allSettled([
+      window.ConformerSnapshots.load("data/boards.json"), window.ConformerSnapshots.loadManual("data/manual.json")
+    ]);
+    if (boards.status === "fulfilled") {
+      cache = window.ConformerSnapshots.merge(cache,boards.value);
+      persist(feedKey,cache);
+    }
+    if (statuses.status === "fulfilled") manual = statuses.value;
+    render(); renderSources();
+    if (feeds.sources.some(source => Date.now() - (cache[source.id]?.at || 0) > 2*24*60*60*1000)) refresh(false);
+  }
+  readSnapshot();
+})();

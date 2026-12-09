@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Application helper</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">C</span><div><div class="brand">Conformer</div><h1>Application helper</h1></div></header>
+  <main>
+    <nav aria-label="Helper views"><button id="show-form" aria-pressed="true">Current form</button><button id="show-profile" aria-pressed="false">Saved answers</button></nav>
+    <section id="current">
+      <p>Preview the empty fields this helper can fill on the current page.</p>
+      <button id="scan" class="primary" type="button">Preview fields</button>
+      <div id="matches"></div>
+      <button id="fill" class="primary" type="button" hidden>Fill selected fields</button>
+    </section>
+    <form id="profile" hidden>
+      <p>Save the answers you want to reuse in this browser profile.</p>
+      <fieldset><legend>Contact</legend>
+        <div class="pair"><label>First name<input name="firstName" autocomplete="given-name"></label><label>Last name<input name="lastName" autocomplete="family-name"></label></div>
+        <label>Email address<input type="email" name="email" autocomplete="email"></label>
+        <label>Phone number<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>LinkedIn profile URL<input type="url" name="linkedin" placeholder="https://www.linkedin.com/in/…"></label>
+        <label>Portfolio URL<input type="url" name="portfolio" placeholder="https://…"></label>
+      </fieldset>
+      <fieldset><legend>Voluntary veteran questions</legend>
+        <label>Veteran status<select name="veteran"><option value="">Leave for me</option><option value="no">I am not a veteran</option><option value="yes">I am a veteran</option><option value="decline">Decline to answer</option></select></label>
+        <label>Protected veteran status<select name="protectedVeteran"><option value="">Leave for me</option><option value="no">I am not a protected veteran</option><option value="yes">I am a protected veteran</option><option value="decline">Decline to answer</option></select></label>
+        <p class="hint">Choose each answer separately. An employer may use either wording.</p>
+      </fieldset>
+      <button class="primary" type="submit">Save answers</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+CONFORMER · APPLICATION HELPER
+
+Install once in Chrome or Edge
+
+1. Extract the ZIP into a folder you intend to keep.
+2. Open chrome://extensions in Chrome or edge://extensions in Edge.
+3. Turn on Developer mode, choose Load unpacked, then select the extracted
+   folder that directly contains manifest.json.
+4. Open the browser's Extensions menu and pin Application Helper.
+
+Use on an employer's application
+
+1. Click Application Helper, open Saved answers, and enter the answers you
+   want to reuse. Veteran status and protected veteran status each have their
+   own setting. To answer both with a negative, choose "I am not a veteran"
+   and "I am not a protected veteran", then click Save answers.
+2. On the application tab, click the helper and choose Preview fields.
+   Untick any fields you want to answer yourself, then click Fill selected
+   fields. For a custom dropdown, a preview marked "if offered" means the
+   helper must check the menu for the matching option during filling.
+3. Review the employer's form and submit it yourself. Preview again after
+   advancing to the next page of a multi-step application.
+
+The helper handles common English labels on visible, empty fields in the
+main document, including native selects, radios and some accessible
+comboboxes. If a form is embedded in another site, open the employer's
+application in its own tab. Complete unusual questions manually.
+
+Saved answers stay in this browser profile. To remove one, clear its input
+or choose "Leave for me" and save. Uninstalling the extension deletes its
+saved answers. Keep the extracted folder in place while using the extension.

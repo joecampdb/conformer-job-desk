@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Conformer · Application Helper",
+  "version": "1.0.1",
+  "description": "Keep your application answers on this device and fill matching fields after a preview.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "Conformer · Application Helper",
+    "default_popup": "popup.html"
+  }
+}

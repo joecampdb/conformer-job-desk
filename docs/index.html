@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#132f2a">
+  <title>Conformer | Molecular job desk</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="picks.js"></script>
+  <script defer src="feeds.js"></script>
+  <script defer src="snapshots.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header>
+    <div class="wrap top">
+      <a href="#desk" class="brand" aria-label="Conformer home"><span class="brandmark" aria-hidden="true"><i></i></span>Conformer</a>
+      <nav aria-label="Workspace">
+        <a href="#desk" data-page="desk">Job desk</a>
+        <a href="#sources" data-page="sources">Sources</a>
+        <a href="#helper" data-page="helper">Autofill</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <div class="profile"><span class="indicator"></span> Structural bioinformatics <span class="sep">/</span> MS</div>
+          <h1>Molecular job desk<span>.</span></h1>
+          <p>U.S. openings in molecular modeling, biophysics and scientific machine learning, ranked for an early-career applicant.</p>
+          <div class="hero-actions"><button class="lime" id="nextApply">Open next application</button><button class="outline-dark" id="refresh">Refresh listings</button></div>
+        </div>
+        <figure class="specimen">
+          <img src="assets/ubiquitin.png" alt="Ribbon rendering of the folded ubiquitin protein" width="720" height="450">
+          <figcaption><a href="https://www.rcsb.org/structure/1UBQ" target="_blank" rel="noopener noreferrer">1UBQ <span>/</span> Ubiquitin</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div id="desk" class="wrap content" hidden>
+      <div class="section-title"><h2>Application queue</h2><button type="button" id="rankInfo" class="text-button">How ranking works</button></div>
+      <div class="controls">
+        <div class="views" role="group" aria-label="Application list">
+          <button data-view="queue">Queue <b></b></button><button data-view="short">Short forms <b></b></button><button data-view="saved">Saved <b></b></button><button data-view="applied">Applied <b></b></button><button data-view="dismissed">Passed <b></b></button>
+        </div>
+        <div class="find"><label class="search"><span aria-hidden="true"></span><input id="search" type="search" aria-label="Search roles, employers, locations or skills" placeholder="Search roles or locations"></label><select id="fit" aria-label="Filter by fit"><option value="">All fit levels</option><option>Prioritize</option><option>Check requirements</option><option>Stretch</option></select></div>
+      </div>
+      <div class="desk-grid">
+        <div><div class="list-legend"><span id="matchCount"></span><span>Ranked by fit</span></div><div id="jobs"></div></div>
+        <aside id="detail" aria-label="Selected role details"></aside>
+      </div>
+    </div>
+    <section id="sources" class="wrap sub" hidden>
+      <h1>Employer sources<span>.</span></h1>
+      <p class="lede">Refresh the connected boards in one click. The other links open the employer’s own search.</p>
+      <div class="sub-heading"><h2>Connected job boards</h2><button id="refreshSources" class="green">Refresh listings</button></div>
+      <p id="sourceSummary" class="muted"></p><div id="feedList" class="source-grid"></div>
+      <h2>Additional searches</h2><div id="searchLinks" class="source-grid"></div>
+    </section>
+    <section id="helper" class="wrap sub" hidden>
+      <h1>Application autofill<span>.</span></h1>
+      <p class="lede">Save the answers you keep typing. Preview the fields the helper recognizes on each application, then fill them in one click.</p>
+      <div class="helper-grid"><div class="helper-card"><p class="kicker">Chrome &amp; Edge</p><h2>Install the form helper</h2>
+      <ol><li>Download and extract the ZIP on your computer.</li><li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>. Turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, and select the folder containing <code>manifest.json</code>.</li><li>Open the helper and save your contact details and the exact veteran-status answers you want to reuse.</li></ol>
+      <a class="green" href="application-helper.zip" download>Download form helper</a></div>
+      <div class="helper-card"><p class="kicker">On an employer’s form</p><h2>Fill, review, submit</h2><p>Use the extension on the application tab. Preview the matches, fill the recognized fields, and review the employer’s form. You control the final submission.</p><p>Veteran status and protected-veteran status have separate settings. The helper leaves unfamiliar wording and existing answers for you to review. Your saved answers stay in this browser profile.</p><p>After submitting, return to the desk and choose <strong>Mark applied &amp; next</strong>.</p></div></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Conformer</span><span>Your queue is saved in this browser.</span></footer>
+  <dialog id="rankDialog"><button class="dialog-close" id="closeRank" aria-label="Close">×</button><h2>How ranking works</h2>
+    <p>Featured postings are ranked by degree access, required experience, and the work involved. A structural bioinformatics MS is the starting profile. Years of professional experience are assessed separately.</p>
+    <dl><dt>Prioritize</dt><dd>The degree route is accessible and the role offers relevant work. Check its specific skills and terms.</dd><dt>Check requirements</dt><dd>The scientific fit is promising. A work sample, experience threshold or unreviewed requirement could decide eligibility.</dd><dt>Stretch</dt><dd>The posting asks for an advanced research record, a PhD, or substantial experience.</dd></dl>
+    <p>Fresh feed matches follow reviewed picks within each level. Every opening links to the employer. Saving or opening an application keeps it in your queue until you mark it applied or pass.</p></dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body></html>

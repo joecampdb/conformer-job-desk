@@ -1,0 +1,33 @@
+# Conformer
+
+[Open the molecular job desk](https://joecampdb.github.io/conformer-job-desk/)
+
+Conformer ranks U.S. molecular modeling, computational biophysics, protein design and structural bioinformatics openings for early-career applicants. Each role links to its employer and includes qualifications and a suggested work sample. The public desk assumes an MS-level starting point. Check the actual degree, experience, location and work authorization requirements for each role.
+
+## Using the desk
+
+Choose **Short forms** to find applications whose form length was checked manually. Save relevant roles, open applications, and mark each one applied after submitting to the employer. Your tracking history stays in this browser.
+
+**Autofill** contains an optional Chrome/Edge extension. Download the ZIP, extract it, open the extensions page, enable Developer mode, and choose **Load unpacked**. Save your own answers and preview the supported fields on an employer’s form.
+
+## Data and refresh
+
+Six employer boards publish listings through Greenhouse or Ashby. The refresh reads the public board lists, filters for the U.S. and relevant scientific work, and reconciles jobs using their employer IDs. A failed feed retains its previous data. The [snapshot](docs/data/boards.json) includes each board’s observation date and complete set of active IDs. A successful empty board clears its previous roles.
+
+Individually researched roles have dated requirements. [Manual-posting checks](docs/data/manual.json) report whether an employer page shows the role and an application action, confirms a closure, or needs someone to check the portal. An unchanged JavaScript shell or a login screen has insufficient evidence of availability. Confirm terms and application status on the employer’s own page.
+
+The owner’s refresh task updates the public snapshot every two days. GitHub Pages publishes changes to `main` from the `docs/` directory. Each public data update has a commit and a timestamp in the [refresh summary](docs/data/refresh.json). Job links can also refresh directly from the live feeds in your browser.
+
+## Run or fork
+
+Use Node.js 22+ for the updater. Run these commands from the repository root.
+
+```sh
+node --test test/*.test.mjs
+node scripts/refresh.mjs
+python -m http.server 8000 --directory docs
+```
+
+Open `http://localhost:8000`. Refreshing uses public listings and requires no API keys. For branch-based Pages in a fork, select **Deploy from a branch**, **main** and **/docs**. Change the README link to the new Pages address. Commit refreshed files under `docs/data/` to update the site.
+
+For a fully GitHub-hosted scheduler in your own fork, copy [the example](examples/github-actions-refresh.yml) to `.github/workflows/refresh.yml`, enable Actions, select **GitHub Actions** as the Pages source, and run **Refresh openings and publish** once. It checks the elapsed UTC calendar days since the last success and refreshes every other day, including across month boundaries. A manual dispatch forces a refresh.
