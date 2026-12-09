@@ -1,31 +1,10 @@
 window.CONFORMER_AUDIT = {
-  "wistar-1097": {
-    "required": "Science bachelor’s or equivalent education/experience. Communication, organization and careful collaborative work.",
-    "preferred": "Computational chemistry, structure analysis or programming. Python, Linux, HPC and molecular visualization or data analysis are advantages. Training is offered.",
-    "work": "Apply physical and AI models to protein–ligand binding, screening and compound prioritization.",
-    "checked": "2026-12-08",
-    "limitation": ""
-  },
-  "scripps-resea005408": {
-    "required": "BS/MS/PhD in a related quantitative field and at least one year of relevant research. Molecular design or property-prediction ML, Python and an ML framework, peptide chemistry, protein structure and interactions.",
-    "preferred": "Generative structure-design tools, peptide optimization/modifications, multi-objective prediction, docking, MD or free-energy methods.",
-    "work": "Use generative models and simulation to propose and evaluate peptide therapeutics with chemists and biologists.",
-    "checked": "2026-12-08",
-    "limitation": ""
-  },
   "xairatherapeutics-5156238007": {
     "required": "Targets recent MS/PhD recipients or equivalent researchers. Looks for independently led technical work and demonstrated research impact through a publication, preprint, open source or a shipped tool. Six to twelve months, five days per week on site. Cover letter and 1–3 work links.",
     "preferred": "Top-venue papers and production or open-source tools with demonstrated adoption are alternative evidence. The posting describes desired qualities as a 'most of' list.",
     "work": "Work on computational protein design with an experimental team and evaluate models against structure or assay measurements.",
     "checked": "2026-12-08",
     "limitation": "Posting describes rolling reviews, but its latest named cohort is Fall 2026. Confirm available start date."
-  },
-  "ut-austin-49223": {
-    "required": "Relevant bachelor’s or equivalent. Protein structure and interaction fundamentals, molecular visualization such as PyMOL/ChimeraX, biological databases, basic scripting, Linux/CLI and reproducible organization of computations. Half time, limited term. CV, research interests and three references including a supervisor.",
-    "preferred": "Docking, MD, alignments, screens, HPC or ML-based structure prediction. Python is the preferred scripting language.",
-    "work": "Interpret docking and structural models, examine interfaces and compare predictions with known structural biology.",
-    "checked": "2026-12-08",
-    "limitation": ""
   },
   "desres-909": {
     "required": "STEM bachelor’s, hands-on Linux, familiarity with Python and SQL. Two-year appointment. New York office Tuesday–Thursday.",
@@ -52,13 +31,6 @@ window.CONFORMER_AUDIT = {
     "required": "Relevant BS or MS, 2+ years hands-on PyTorch/JAX, scientific Python, distributed compute and GPU optimization, deep learning architectures, translation of papers into software, Git and testing. Boston or San Francisco on site.",
     "preferred": "LLM or diffusion training, cloud containers, biological data engineering and MLOps.",
     "work": "Build training and inference systems for a protein-design research team.",
-    "checked": "2026-12-08",
-    "limitation": ""
-  },
-  "rutgers-26fa0971": {
-    "required": "Related BS or higher. Python, APIs and web services, credential/data handling, CI/CD, cloud and on-premises microservices, Git and automated tests. Onsite; CV, tailored letter and three references.",
-    "preferred": "Structural data formats, large data models, C++, containers/orchestration and AI tool integration.",
-    "work": "Build deposition and validation services for the worldwide Protein Data Bank.",
     "checked": "2026-12-08",
     "limitation": ""
   },

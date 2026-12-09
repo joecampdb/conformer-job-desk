@@ -100,6 +100,7 @@
     const discipline = science.find(([, pattern]) => pattern.test(title)) || science.find(([, pattern]) => pattern.test(description));
     if (!discipline) return null;
     const match = title.match(discipline[1]) || description.match(discipline[1]);
+    const pay = window.ConformerPay.fromPosting(job, description, source.provider);
     const checked = localDate(now);
     const date = ashby ? job.publishedAt : job.updated_at;
     const stamp = date ? new Date(date) : null;
@@ -110,7 +111,7 @@
       url: source.url + (ashby ? "/" : "/jobs/") + key,
       discipline: discipline[0], ...qualifications(description), signal: workSamples[discipline[0]],
       why: "The employer’s posting mentions " + match[0].toLowerCase() + "." + publishedOrUpdated,
-      checked
+      ...(pay ? { pay } : {}), checked
     };
   }
 
@@ -118,7 +119,7 @@
     const source = sources.find(candidate => candidate.id === (typeof input === "string" ? input : input?.id));
     if (!source) throw new Error("Unknown job board.");
     const ashby = source.provider === "ashby";
-    const endpoint = ashby ? "https://api.ashbyhq.com/posting-api/job-board/" + source.id
+    const endpoint = ashby ? "https://api.ashbyhq.com/posting-api/job-board/" + source.id + "?includeCompensation=true"
       : "https://boards-api.greenhouse.io/v1/boards/" + source.id + "/jobs?content=true";
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 18000);

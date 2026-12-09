@@ -134,6 +134,7 @@ async function main() {
     return;
   }
   globalThis.window = {};
+  await import("../docs/pay.js");
   await import("../docs/feeds.js");
   await import("../docs/picks.js");
   const feeds = window.ConformerFeeds;
@@ -141,7 +142,7 @@ async function main() {
   const { boards, failed } = await refreshBoards(feeds, prior, now);
   if (failed.length === feeds.sources.length) throw new Error("All boards failed. The previous snapshot was kept.");
   const previousManual = await readJSON("manual.json", {});
-  const manualPicks = window.CONFORMER_PICKS.filter(job => job.source === "manual");
+  const manualPicks = window.CONFORMER_PICKS.filter(job => job.source === "manual" && window.ConformerIndustry.includes(job));
   const manual = {};
   await Promise.all(manualPicks.map(async job => {
     let outcome;

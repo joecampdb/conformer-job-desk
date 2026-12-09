@@ -2,7 +2,7 @@
 
 [Open the molecular job desk](https://joecampdb.github.io/conformer-job-desk/)
 
-Conformer ranks U.S. molecular modeling, computational biophysics, protein design and structural bioinformatics openings for early-career applicants. Each role links to its employer and includes qualifications and a suggested work sample. The public desk assumes an MS-level starting point. Check the actual degree, experience, location and work authorization requirements for each role.
+Conformer ranks U.S. molecular modeling, computational biophysics, protein design and structural bioinformatics openings at industry employers for early-career applicants. Within the same fit tier and personal match score, the higher employer-published U.S. base salary floor ranks first. Monthly rates are annualized for comparison and displayed in their original period. Roles without comparable pay are still listed. Each role links to its employer and includes qualifications and a suggested work sample. The public desk assumes an MS-level starting point. Check the actual degree, experience, location and work authorization requirements for each role.
 
 ## Using the desk
 

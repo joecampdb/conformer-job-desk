@@ -1,34 +1,5 @@
 window.CONFORMER_PICKS = [
   {
-    "id": "wistar-1097",
-    "source": "manual",
-    "company": "The Wistar Institute",
-    "title": "Research Assistant – GZhou Lab",
-    "location": "Philadelphia, PA",
-    "url": "https://jobs.dayforcehcm.com/en-US/wistar/CANDIDATEPORTAL/jobs/5496",
-    "discipline": "Molecular modeling",
-    "band": "Prioritize",
-    "requirement": "A science bachelor’s or equivalent is sufficient. Prior modeling and programming are preferred. The lab offers training.",
-    "why": "Use AI and physics-based molecular models to screen small molecules, then help select compounds for experimental testing.",
-    "signal": "Show a protein–ligand analysis you completed and explain how you decided which prediction to trust.",
-    "checked": "2026-12-08"
-  },
-  {
-    "id": "scripps-resea005408",
-    "source": "manual",
-    "company": "Scripps Research · Calibr-Skaggs",
-    "title": "Research Scientist – Computational Peptide Chemistry",
-    "location": "La Jolla, CA · On-site",
-    "url": "https://recruiting2.ultipro.com/SCR1003TSRI/JobBoard/5a2b5c2e-5e7c-43c7-a1c9-ea69e44b03f4/OpportunityDetail?opportunityId=3a9f5495-9a74-41d7-a3db-e19070fb822c",
-    "discipline": "Protein design",
-    "band": "Prioritize",
-    "requirement": "Accepts a bioinformatics BS or MS with at least one year of relevant research. Requires Python, molecular ML experience and familiarity with peptide chemistry.",
-    "why": "Combine generative models with structural simulations to design peptide therapeutics alongside medicinal chemists.",
-    "signal": "Lead with a research project where you used ML to predict a molecular property and evaluated the predictions.",
-    "checked": "2026-12-08",
-    "pay": "$77,000–$100,000/year"
-  },
-  {
     "id": "xairatherapeutics-5156238007",
     "source": "xairatherapeutics",
     "company": "Xaira Therapeutics",
@@ -44,23 +15,6 @@ window.CONFORMER_PICKS = [
     "effortNote": "The application requires a cover letter, 1–3 work links and a written explanation of your strongest sample.",
     "checked": "2026-12-08",
     "pay": "$10,000–$15,000/month"
-  },
-  {
-    "id": "ut-austin-49223",
-    "source": "manual",
-    "company": "UT Austin · Oden Institute",
-    "title": "Research Engineering/Scientist Assistant – Computational Biology and Protein Modeling",
-    "location": "Austin, TX · 20 hours/week",
-    "url": "https://utaustin.wd1.myworkdayjobs.com/utstaff/job/Research-Engineering--Scientist-Assitant---Computational-Biology-and-Protein-Modeling_R_00049223",
-    "discipline": "Molecular modeling",
-    "band": "Prioritize",
-    "requirement": "Relevant bachelor’s, structural visualization, basic scripting and Linux. Part-time position of limited duration. Applicants need three references, including one supervisor.",
-    "why": "Compare docking and structure predictions, interpret protein interfaces and evaluate model outputs with ML researchers.",
-    "signal": "Include an example structure image and a short explanation of a prediction you evaluated.",
-    "effort": "Prepare materials",
-    "effortNote": "Prepare a CV, a short research statement with examples and contact details for three references, including a supervisor.",
-    "checked": "2026-12-08",
-    "pay": "$3,000/month at 50% time"
   },
   {
     "id": "desres-909",
@@ -126,23 +80,6 @@ window.CONFORMER_PICKS = [
     "effortNote": "One page asks for your contact details and offers résumé and cover-letter uploads plus LinkedIn and website fields. No essay or veteran-status field appeared.",
     "checked": "2026-12-08",
     "pay": "$140,000–$225,000/year"
-  },
-  {
-    "id": "rutgers-26fa0971",
-    "source": "manual",
-    "company": "Rutgers · RCSB Protein Data Bank",
-    "title": "Software Developer at RCSB PDB – Research Associate",
-    "location": "Piscataway, NJ · On-site",
-    "url": "https://jobs.rutgers.edu/postings/283429",
-    "discipline": "Structural bioinformatics",
-    "band": "Check requirements",
-    "requirement": "Bioinformatics BS or higher. Requires Python, APIs, microservices, automated testing and CI/CD. Rolling review. CV, cover letter and three references.",
-    "why": "Build software that validates and archives the 3D structures used throughout structural biology.",
-    "signal": "Link a Python service or API you helped deliver and show how you tested it with scientific data.",
-    "effort": "Prepare materials",
-    "effortNote": "Have a CV, a position-specific cover letter and a separate list of three references ready. Rutgers uses an applicant login.",
-    "checked": "2026-12-08",
-    "pay": "$87,000–$120,000/year"
   },
   {
     "id": "schrdinger-8209472003",
@@ -218,6 +155,18 @@ window.CONFORMER_PICKS = [
     "requirement": "A relevant PhD and 2+ years in pharma or biotech are required. The employer lists no master’s route or application deadline.",
     "why": "Build chemical data and ML workflows that medicinal chemists use to explore candidate molecules.",
     "signal": "A qualifying applicant could lead with a deployed ML tool and the drug discovery decision it informed.",
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "pay": "$137,000–$215,270/year"
   }
 ];
+
+(() => {
+  // Source identity is stable when an older browser restores a saved job.
+  const manualEmployers = new Set(["AstraZeneca", "D. E. Shaw Research", "Promega", "Takeda"]);
+  function includes(job) {
+    if (!job) return false;
+    if (job.source === "manual") return manualEmployers.has(job.company);
+    return window.ConformerFeeds.sources.some(source => source.id === job.source && source.company === job.company);
+  }
+  window.ConformerIndustry = Object.freeze({ includes });
+})();

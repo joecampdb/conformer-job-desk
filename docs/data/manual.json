@@ -1,50 +1,26 @@
 {
-  "wistar-1097": {
-    "state": "listed",
-    "note": "Employer publishes the named requisition with an active posting status.",
-    "at": 1796825096185,
-    "lastConfirmed": 1796825096185
-  },
-  "scripps-resea005408": {
-    "state": "listed",
-    "note": "Employer marks the named opportunity open.",
-    "at": 1796825096185,
-    "lastConfirmed": 1796825096185
-  },
-  "ut-austin-49223": {
-    "state": "listed",
-    "note": "Employer marks this requisition open for applications.",
-    "at": 1796825096185,
-    "lastConfirmed": 1796825096185
-  },
   "desres-909": {
     "state": "listed",
     "note": "Employer lists the application link for this requisition.",
-    "at": 1796825096185,
-    "lastConfirmed": 1796825096185
-  },
-  "rutgers-26fa0971": {
-    "state": "listed",
-    "note": "Employer page shows the requisition and an application action.",
-    "at": 1796825096185,
-    "lastConfirmed": 1796825096185
+    "at": 1796825624318,
+    "lastConfirmed": 1796825624318
   },
   "promega-4401": {
     "state": "listed",
     "note": "Employer publishes a matching structured job posting.",
-    "at": 1796825096185,
-    "lastConfirmed": 1796825096185
+    "at": 1796825624318,
+    "lastConfirmed": 1796825624318
   },
   "az-r261783": {
     "state": "listed",
     "note": "Employer page shows the requisition and an application action.",
-    "at": 1796825096185,
-    "lastConfirmed": 1796825096185
+    "at": 1796825624318,
+    "lastConfirmed": 1796825624318
   },
   "takeda-r0187096": {
     "state": "listed",
     "note": "Employer page shows the requisition and an application action.",
-    "at": 1796825096185,
-    "lastConfirmed": 1796825096185
+    "at": 1796825624318,
+    "lastConfirmed": 1796825624318
   }
 }

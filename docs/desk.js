@@ -71,14 +71,17 @@
     const byId = new Map(), today = dateKey();
     review?.begin?.();
     function add(job,reviewed,retained = false) {
-      if (!job?.id || !external(job.url) || byId.has(job.id)) return;
+      if (!job?.id || !window.ConformerIndustry.includes(job) || !external(job.url) || byId.has(job.id)) return;
       const batch = cache[job.source], observed = Array.isArray(batch?.keys);
       const missing = observed && !batch.keys.includes(jobKey(job));
       const expired = job.deadline && today > job.deadline;
       const status = job.source === "manual" ? manual[job.id] : null;
       const closed = Boolean(missing || expired || retained || status?.state === "closed");
+      const current = reviewed && batch?.items?.find(item => item.id === job.id);
+      const pay = window.ConformerPay.preferPay(current?.pay, job.pay);
+      const salaryFloor = window.ConformerPay.annualFloor(pay);
       const ranked = closed ? null : review?.rank(job);
-      byId.set(job.id,{ ...job,...ranked, reviewed, listingState:status?.state,
+      byId.set(job.id,{ ...job,...ranked, pay, salaryFloor, reviewed, listingState:status?.state,
         closed,
         listed:observed && !missing ? batch.date : "", order:byId.size });
     }
@@ -92,6 +95,7 @@
     }
     return Array.from(byId.values()).sort((a,b) => bands.indexOf(a.band) - bands.indexOf(b.band)
       || (a.personalRank ?? Infinity) - (b.personalRank ?? Infinity)
+      || b.salaryFloor - a.salaryFloor
       || Number(b.reviewed) - Number(a.reviewed) || a.order - b.order);
   }
   function inView(job, list) {
@@ -114,7 +118,7 @@
     // Read again before merging so other open tabs' recent actions are retained.
     const state = storageWarning ? tracker : stored(trackerKey);
     const clean = { ...job };
-    for (const field of ["reviewed","closed","listed","order","personalRank","listingState"]) delete clean[field];
+    for (const field of ["reviewed","closed","listed","order","personalRank","salaryFloor","listingState"]) delete clean[field];
     tracker = { ...state, [job.id]:{...state[job.id],...update,job:clean} };
     persist(trackerKey,tracker);
   }
@@ -163,7 +167,9 @@
     if (review && !review.hidePendingBadge && !job.personalRank) chips.append(el("span","Awaiting résumé review","state"));
     if (state.opened && !state.stage) chips.append(el("span","Opened","state"));
     if (state.saved && view === "queue") chips.append(el("span","Saved","state"));
-    middle.append(el("div",job.company,"company"),heading,el("p",job.location,"location"),chips);
+    middle.append(el("div",job.company,"company"),heading,el("p",job.location,"location"));
+    if (job.pay) middle.append(el("p",job.pay,"location"));
+    middle.append(chips);
     row.append(order,middle);
     if (!job.closed && state.stage !== "applied") row.append(application(job,"Apply","row-apply"));
     return row;
@@ -251,9 +257,7 @@
     ["AstraZeneca","Search US R&D and AI roles","https://careers.astrazeneca.com/search-jobs"],
     ["Takeda","Search US discovery and research roles","https://jobs.takeda.com/en/search-jobs"],
     ["D. E. Shaw Research","Current openings in molecular simulation and scientific data","https://www.deshawresearch.com/current-opportunities.html"],
-    ["Radical Numerics","Biological AI and technical research openings","https://www.radicalnumerics.ai/join-us"],
-    ["LinkedIn Jobs","US molecular modeling roles posted in the past week","https://www.linkedin.com/jobs/search/?keywords=molecular%20modeling&location=United%20States&f_TPR=r604800"],
-    ["LinkedIn Jobs","US structural bioinformatics roles posted in the past week","https://www.linkedin.com/jobs/search/?keywords=structural%20bioinformatics&location=United%20States&f_TPR=r604800"]
+    ["Radical Numerics","Biological AI and technical research openings","https://www.radicalnumerics.ai/join-us"]
   ];
   function sourceCard(name,status,label,url) {
     const card = el("article",null,"source-card");

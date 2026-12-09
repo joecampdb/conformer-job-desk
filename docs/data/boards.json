@@ -13,6 +13,7 @@
         "requirement": "Ph.D. in computational chemistry, or related field",
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
         "why": "The employer’s posting mentions computational chemist. Employer updated 2026-12-02.",
+        "pay": "$100,000–$180,000 (period unspecified)",
         "checked": "2026-12-09"
       },
       {
@@ -27,6 +28,7 @@
         "requirement": "PhD in Computational Chemistry, Structural Biology, or a related discipline",
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
         "why": "The employer’s posting mentions computational chemist. Employer updated 2026-12-02.",
+        "pay": "$100,000–$180,000 (period unspecified)",
         "checked": "2026-12-09"
       },
       {
@@ -41,6 +43,7 @@
         "requirement": "Master’s or PhD in Computational Chemistry, Biophysics, or a related field",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions force field. Employer updated 2026-12-02.",
+        "pay": "$120,000–$145,000 (period unspecified)",
         "checked": "2026-12-09"
       },
       {
@@ -55,6 +58,7 @@
         "requirement": "A PhD (or extensive experience) in Chemistry, Materials Science, Engineering, Computer Science, or Physics",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions force field. Employer updated 2026-12-02.",
+        "pay": "$120,000–$175,000 (period unspecified)",
         "checked": "2026-12-09"
       },
       {
@@ -69,6 +73,7 @@
         "requirement": "Bachelor’s degree or higher in Chemistry, Physics, Computer Science, or a related field",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions virtual screening. Employer updated 2026-12-02.",
+        "pay": "$130,000–$160,000 (period unspecified)",
         "checked": "2026-12-09"
       }
     ],
@@ -113,7 +118,7 @@
       "7622156003"
     ],
     "date": "2026-12-09",
-    "at": 1796825096185
+    "at": 1796825624318
   },
   "manifoldbio": {
     "items": [
@@ -129,6 +134,7 @@
         "requirement": "Bachelor's or Master's degree in Computer Science, Machine Learning, Computational Biology, or related field",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-04-30.",
+        "pay": "$140,000–$225,000 (period unspecified)",
         "checked": "2026-12-09"
       }
     ],
@@ -148,7 +154,7 @@
       "5267857007"
     ],
     "date": "2026-12-09",
-    "at": 1796825096185
+    "at": 1796825624318
   },
   "xairatherapeutics": {
     "items": [
@@ -164,6 +170,7 @@
         "requirement": "Recent MS or PhD graduates (or equivalent research experience) in ML/AI, computational biology, biomedical engineering, or related fields",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions drug discovery. Employer updated 2026-10-09.",
+        "pay": "$10,000–$15,000/month",
         "checked": "2026-12-09"
       },
       {
@@ -178,6 +185,7 @@
         "requirement": "Recent MS or PhD graduates (or equivalent research experience) in ML/AI, computational biology, biomedical engineering, or related fields",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-10-09.",
+        "pay": "$10,000–$15,000/month",
         "checked": "2026-12-09"
       },
       {
@@ -192,6 +200,7 @@
         "requirement": "Experience with representation learning (self-supervised, contrastive, masked modeling, etc.)",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions drug discovery. Employer updated 2026-11-05.",
+        "pay": "$252,000–$308,000/year",
         "checked": "2026-12-09"
       },
       {
@@ -206,6 +215,7 @@
         "requirement": "PhD in Computer Science/Artificial Intelligence/ Machine Learning or related technical fields",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-10-09.",
+        "pay": "$198,000–$308,000/year",
         "checked": "2026-12-09"
       },
       {
@@ -220,6 +230,7 @@
         "requirement": "Degree in Computer Science, Machine Learning, Computational Biology, Biomedical Informatics, or related field.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions biomedical ai. Employer updated 2026-11-05.",
+        "pay": "$252,000–$308,000/year",
         "checked": "2026-12-09"
       }
     ],
@@ -244,7 +255,7 @@
       "5251039007"
     ],
     "date": "2026-12-09",
-    "at": 1796825096185
+    "at": 1796825624318
   },
   "lilasciences": {
     "items": [
@@ -260,6 +271,7 @@
         "requirement": "PhD in Computational Biology, Bioinformatics, Computational Genomics, Biostatistics, Machine Learning, or a related quantitative field, with research centered on biological data.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions bioml. Employer updated 2026-12-07.",
+        "pay": "$228,000–$358,000 (period unspecified)",
         "checked": "2026-12-09"
       },
       {
@@ -274,6 +286,7 @@
         "requirement": "MS or PhD in computer science, machine learning, computational biology, biophysics, bioengineering or a similar quantitative field, or equivalent industry experience.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-12-07.",
+        "pay": "$176,000–$304,000 (period unspecified)",
         "checked": "2026-12-09"
       }
     ],
@@ -389,7 +402,7 @@
       "4423474009"
     ],
     "date": "2026-12-09",
-    "at": 1796825096185
+    "at": 1796825624318
   },
   "radical-numerics": {
     "items": [
@@ -452,7 +465,7 @@
       "b5615a1c-5054-4876-8aca-d7134b05b068"
     ],
     "date": "2026-12-09",
-    "at": 1796825096185
+    "at": 1796825624318
   },
   "chaidiscovery": {
     "items": [
@@ -568,6 +581,6 @@
       "c3750df4-1e0d-4c4c-b9a8-ed8359c03087"
     ],
     "date": "2026-12-09",
-    "at": 1796825096185
+    "at": 1796825624318
   }
 }
