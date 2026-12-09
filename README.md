@@ -6,6 +6,8 @@ Conformer ranks U.S. molecular modeling, computational biophysics, protein desig
 
 ## Using the desk
 
+The **MS shortlist** highlights reviewed roles with an attainable degree route and relevant scientific work for a structural bioinformatics MS. Each posting names the remaining experience requirements. Use **All career tracks** to filter by Discovery informatics, Computer-aided drug design, AI for drug discovery, or Applications Scientist / GTM. Roles can appear in more than one track. Copy the filtered URL to share that view. **Build application batch** uses the current selection.
+
 Choose **Short forms** to find applications whose form length was checked manually. Save relevant roles, open applications, and mark each one applied after submitting to the employer. Your tracking history stays in this browser.
 
 Open **My fit** to compare roles against your own experience. Paste relevant résumé evidence, list one work sample per line, and optionally select a completed degree. **Save and rank** uses those entries in this browser to compare job requirements, suggest a work sample and flag missing evidence. **Clear saved profile** restores the general ranking. The comparison runs on the device and the résumé text and projects stay out of the shared site and repository.
@@ -16,7 +18,7 @@ Open **My fit** to compare roles against your own experience. Paste relevant ré
 
 ## Data and refresh
 
-Six employer boards publish listings through Greenhouse or Ashby. The refresh reads the public board lists, filters for the U.S. and relevant scientific work, and reconciles jobs using their employer IDs. A failed feed retains its previous data. The [snapshot](docs/data/boards.json) includes each board’s observation date and complete set of active IDs. A successful empty board clears its previous roles.
+Connected industry employers publish listings through Greenhouse or Ashby. The refresh reads the public board lists, filters for the U.S. and relevant scientific work, and reconciles jobs using their employer IDs. A failed feed retains its previous data. The [snapshot](docs/data/boards.json) includes each board’s observation date and complete set of active IDs. A successful empty board clears its previous roles.
 
 Individually researched roles have dated requirements. [Manual-posting checks](docs/data/manual.json) report whether an employer page shows the role and an application action, confirms a closure, or needs someone to check the portal. An unchanged JavaScript shell or a login screen has insufficient evidence of availability. Confirm terms and application status on the employer’s own page.
 

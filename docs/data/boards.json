@@ -2,6 +2,25 @@
   "schrdinger": {
     "items": [
       {
+        "id": "schrdinger-8201021003",
+        "source": "schrdinger",
+        "company": "Schrödinger",
+        "title": "Applications Scientist",
+        "location": "Cambridge, MA",
+        "url": "https://job-boards.greenhouse.io/schrdinger/jobs/8201021003",
+        "discipline": "Molecular modeling",
+        "tracks": [
+          "cadd",
+          "applications-science"
+        ],
+        "band": "Stretch",
+        "requirement": "PhD in computational chemistry or a related field",
+        "signal": "Show a molecular modeling workflow you could demonstrate to a customer, and explain how you would validate its output.",
+        "why": "The employer’s posting mentions molecular dynamics. Employer updated 2026-12-02.",
+        "pay": "$120,000–$165,000 (period unspecified)",
+        "checked": "2026-12-09"
+      },
+      {
         "id": "schrdinger-8045317003",
         "source": "schrdinger",
         "company": "Schrödinger",
@@ -9,6 +28,11 @@
         "location": "New York; Cambridge, MA; San Diego; Portland",
         "url": "https://job-boards.greenhouse.io/schrdinger/jobs/8045317003",
         "discipline": "Computational chemistry",
+        "tracks": [
+          "discovery-informatics",
+          "cadd",
+          "ai-drug-discovery"
+        ],
         "band": "Stretch",
         "requirement": "Ph.D. in computational chemistry, or related field",
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
@@ -24,6 +48,10 @@
         "location": "New York; Cambridge, MA; San Diego; Portland",
         "url": "https://job-boards.greenhouse.io/schrdinger/jobs/8045314003",
         "discipline": "Computational chemistry",
+        "tracks": [
+          "cadd",
+          "ai-drug-discovery"
+        ],
         "band": "Stretch",
         "requirement": "PhD in Computational Chemistry, Structural Biology, or a related discipline",
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
@@ -39,6 +67,10 @@
         "location": "New York",
         "url": "https://job-boards.greenhouse.io/schrdinger/jobs/7786803003",
         "discipline": "Molecular modeling",
+        "tracks": [
+          "cadd",
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Master’s or PhD in Computational Chemistry, Biophysics, or a related field",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
@@ -54,6 +86,10 @@
         "location": "New York",
         "url": "https://job-boards.greenhouse.io/schrdinger/jobs/7776872003",
         "discipline": "Molecular modeling",
+        "tracks": [
+          "cadd",
+          "ai-drug-discovery"
+        ],
         "band": "Stretch",
         "requirement": "A PhD (or extensive experience) in Chemistry, Materials Science, Engineering, Computer Science, or Physics",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
@@ -69,6 +105,11 @@
         "location": "New York",
         "url": "https://job-boards.greenhouse.io/schrdinger/jobs/8008663003",
         "discipline": "Molecular modeling",
+        "tracks": [
+          "discovery-informatics",
+          "cadd",
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Bachelor’s degree or higher in Chemistry, Physics, Computer Science, or a related field",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
@@ -118,7 +159,7 @@
       "7622156003"
     ],
     "date": "2026-12-09",
-    "at": 1796825624318
+    "at": 1796827217187
   },
   "manifoldbio": {
     "items": [
@@ -130,6 +171,9 @@
         "location": "Boston, MA or San Francisco, CA",
         "url": "https://job-boards.greenhouse.io/manifoldbio/jobs/5106191007",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Bachelor's or Master's degree in Computer Science, Machine Learning, Computational Biology, or related field",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -154,7 +198,7 @@
       "5267857007"
     ],
     "date": "2026-12-09",
-    "at": 1796825624318
+    "at": 1796827217187
   },
   "xairatherapeutics": {
     "items": [
@@ -166,6 +210,9 @@
         "location": "South San Francisco, California, United States",
         "url": "https://job-boards.greenhouse.io/xairatherapeutics/jobs/5089321007",
         "discipline": "Computational biology",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Recent MS or PhD graduates (or equivalent research experience) in ML/AI, computational biology, biomedical engineering, or related fields",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
@@ -181,6 +228,9 @@
         "location": "Seattle, Washington, United States",
         "url": "https://job-boards.greenhouse.io/xairatherapeutics/jobs/5156238007",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Recent MS or PhD graduates (or equivalent research experience) in ML/AI, computational biology, biomedical engineering, or related fields",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -196,6 +246,7 @@
         "location": "South San Francisco, California, United States",
         "url": "https://job-boards.greenhouse.io/xairatherapeutics/jobs/5036777007",
         "discipline": "Computational biology",
+        "tracks": [],
         "band": "Check requirements",
         "requirement": "Experience with representation learning (self-supervised, contrastive, masked modeling, etc.)",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
@@ -211,6 +262,9 @@
         "location": "South San Francisco, California, United States",
         "url": "https://job-boards.greenhouse.io/xairatherapeutics/jobs/4957313007",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Stretch",
         "requirement": "PhD in Computer Science/Artificial Intelligence/ Machine Learning or related technical fields",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -226,6 +280,9 @@
         "location": "South San Francisco, California, United States",
         "url": "https://job-boards.greenhouse.io/xairatherapeutics/jobs/5005200007",
         "discipline": "Computational biology",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Degree in Computer Science, Machine Learning, Computational Biology, Biomedical Informatics, or related field.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
@@ -255,7 +312,7 @@
       "5251039007"
     ],
     "date": "2026-12-09",
-    "at": 1796825624318
+    "at": 1796827217187
   },
   "lilasciences": {
     "items": [
@@ -267,6 +324,7 @@
         "location": "San Francisco, CA USA",
         "url": "https://job-boards.greenhouse.io/lilasciences/jobs/4395729009",
         "discipline": "Computational biology",
+        "tracks": [],
         "band": "Stretch",
         "requirement": "PhD in Computational Biology, Bioinformatics, Computational Genomics, Biostatistics, Machine Learning, or a related quantitative field, with research centered on biological data.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
@@ -282,6 +340,9 @@
         "location": "San Francisco, CA USA",
         "url": "https://job-boards.greenhouse.io/lilasciences/jobs/4505107009",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "MS or PhD in computer science, machine learning, computational biology, biophysics, bioengineering or a similar quantitative field, or equivalent industry experience.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -402,7 +463,7 @@
       "4423474009"
     ],
     "date": "2026-12-09",
-    "at": 1796825624318
+    "at": 1796827217187
   },
   "radical-numerics": {
     "items": [
@@ -414,6 +475,7 @@
         "location": "San Francisco",
         "url": "https://jobs.ashbyhq.com/radical-numerics/a1a8a6a4-f805-4f6e-97fd-af0280c3a5bb",
         "discipline": "Computational biology",
+        "tracks": [],
         "band": "Check requirements",
         "requirement": "Strong Python and ML tooling experience (PyTorch or JAX, experiment management, distributed training).",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
@@ -428,6 +490,7 @@
         "location": "San Francisco",
         "url": "https://jobs.ashbyhq.com/radical-numerics/1231630f-f9b5-4f0e-9b08-475fcfd2f3c6",
         "discipline": "Computational biology",
+        "tracks": [],
         "band": "Check requirements",
         "requirement": "You write production code in Python and at least one typed language, and you are comfortable with containers and infrastructure as…",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
@@ -442,6 +505,7 @@
         "location": "San Francisco",
         "url": "https://jobs.ashbyhq.com/radical-numerics/8c906b4c-c071-4cf5-b073-296ef14f1553",
         "discipline": "Computational biology",
+        "tracks": [],
         "band": "Stretch",
         "requirement": "…biology, demonstrated through a PhD or equivalent research or industry experience.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
@@ -465,7 +529,7 @@
       "b5615a1c-5054-4876-8aca-d7134b05b068"
     ],
     "date": "2026-12-09",
-    "at": 1796825624318
+    "at": 1796827217187
   },
   "chaidiscovery": {
     "items": [
@@ -477,6 +541,9 @@
         "location": "San Francisco office",
         "url": "https://jobs.ashbyhq.com/chaidiscovery/953bc86e-e5fe-4912-bd7e-59f52f8f7df9",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Hands-on experience designing and training large models.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -491,6 +558,10 @@
         "location": "San Francisco office",
         "url": "https://jobs.ashbyhq.com/chaidiscovery/16c7c2b9-1bb4-4bea-84be-2eadf913843f",
         "discipline": "Computational biology",
+        "tracks": [
+          "discovery-informatics",
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Review the employer’s listed qualifications and experience requirements.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
@@ -505,6 +576,9 @@
         "location": "San Francisco office",
         "url": "https://jobs.ashbyhq.com/chaidiscovery/19fcda8f-b68a-465a-a960-edc49c7ecdb9",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Review the employer’s listed qualifications and experience requirements.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -519,6 +593,9 @@
         "location": "San Francisco office",
         "url": "https://jobs.ashbyhq.com/chaidiscovery/9cc94a28-cac9-48a4-a44c-685a870b6288",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "We value academic research and drug discovery industry experience in antibody engineering, protein design, and computational methods. We are more than…",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -533,6 +610,9 @@
         "location": "San Francisco office",
         "url": "https://jobs.ashbyhq.com/chaidiscovery/64fcb54e-d008-4551-858a-5c0f3b48f270",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Ideal backgrounds include deep industry experience with top AI/ML teams working in large ML codebases, with strong software system design skills,…",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -547,6 +627,9 @@
         "location": "San Francisco office",
         "url": "https://jobs.ashbyhq.com/chaidiscovery/4b3b298d-f284-4a2a-80a1-868ddec8d9a9",
         "discipline": "Protein design",
+        "tracks": [
+          "ai-drug-discovery"
+        ],
         "band": "Check requirements",
         "requirement": "Deep software engineering expertise, with experience working in large codebases.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
@@ -581,6 +664,110 @@
       "c3750df4-1e0d-4c4c-b9a8-ed8359c03087"
     ],
     "date": "2026-12-09",
-    "at": 1796825624318
+    "at": 1796827217187
+  },
+  "genesis-molecular-ai": {
+    "items": [
+      {
+        "id": "genesis-molecular-ai-6e9c55b1-73b6-4881-8b7a-f7838626e17d",
+        "source": "genesis-molecular-ai",
+        "company": "Genesis Molecular AI",
+        "title": "ML & Molecular Simulation Scientist",
+        "location": "San Mateo, CA",
+        "url": "https://jobs.ashbyhq.com/genesis-molecular-ai/6e9c55b1-73b6-4881-8b7a-f7838626e17d",
+        "discipline": "Molecular modeling",
+        "tracks": [
+          "discovery-informatics",
+          "cadd",
+          "ai-drug-discovery"
+        ],
+        "band": "Check requirements",
+        "requirement": "PhD (preferred) in computer science, machine learning, chemical engineering, biophysics, physics, or a closely related field; postdoctoral or industry experience is…",
+        "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
+        "why": "The employer’s posting mentions molecular simulation. Employer published 2026-06-12.",
+        "checked": "2026-12-09"
+      }
+    ],
+    "keys": [
+      "90e8c915-5f17-4557-ae8d-9ed49652d9a9",
+      "fbca4380-dc17-4b90-acf3-cf4b105cbc0d",
+      "b239a6b5-40f2-41fd-93e6-3b7ca2c7eac7",
+      "c1c47745-4e5c-4e0e-9d71-16d7ea28895a",
+      "388e7964-e9a3-4620-89ae-ff21fe6444cc",
+      "12bcefe6-6be7-43b0-8581-b12cc65aae52",
+      "724a570b-6a8f-40bb-876c-353c754e367f",
+      "6e9c55b1-73b6-4881-8b7a-f7838626e17d",
+      "3de36849-b8da-4da9-bd22-d706343db9e1"
+    ],
+    "date": "2026-12-09",
+    "at": 1796827217187
+  },
+  "axiombio": {
+    "items": [
+      {
+        "id": "axiombio-21bc2f03-be37-4389-a520-e30e6afb3eb0",
+        "source": "axiombio",
+        "company": "Axiom",
+        "title": "Computational Scientist, Biology",
+        "location": "South San Francisco",
+        "url": "https://jobs.ashbyhq.com/axiombio/21bc2f03-be37-4389-a520-e30e6afb3eb0",
+        "discipline": "Computational biology",
+        "tracks": [],
+        "band": "Check requirements",
+        "requirement": "Review the employer’s listed qualifications and experience requirements.",
+        "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
+        "why": "The employer’s posting mentions biological data. Employer published 2026-07-17.",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "axiombio-71fc473a-1730-4293-95ba-bec8cf266406",
+        "source": "axiombio",
+        "company": "Axiom",
+        "title": "Computational Scientist, Chemistry",
+        "location": "South San Francisco",
+        "url": "https://jobs.ashbyhq.com/axiombio/71fc473a-1730-4293-95ba-bec8cf266406",
+        "discipline": "Molecular modeling",
+        "tracks": [
+          "discovery-informatics",
+          "ai-drug-discovery"
+        ],
+        "band": "Check requirements",
+        "requirement": "An advanced degree in chemistry, computational chemistry, cheminformatics, or a related field, or equivalent experience in drug discovery.",
+        "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
+        "why": "The employer’s posting mentions molecular design. Employer published 2026-07-10.",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "axiombio-a3191175-40d4-4f75-aec2-18313600413a",
+        "source": "axiombio",
+        "company": "Axiom",
+        "title": "Computational Scientist, Mass Spectrometry",
+        "location": "South San Francisco",
+        "url": "https://jobs.ashbyhq.com/axiombio/a3191175-40d4-4f75-aec2-18313600413a",
+        "discipline": "Computational chemistry",
+        "tracks": [
+          "discovery-informatics",
+          "ai-drug-discovery"
+        ],
+        "band": "Check requirements",
+        "requirement": "Build computational tools and AI agents for LC-MS/MS feature detection, peak alignment, molecular identification, quantification, and quality control.",
+        "signal": "Show an example where your calculation changed which compounds you would prioritize.",
+        "why": "The employer’s posting mentions cheminformatics. Employer published 2026-07-10.",
+        "checked": "2026-12-09"
+      }
+    ],
+    "keys": [
+      "21bc2f03-be37-4389-a520-e30e6afb3eb0",
+      "71fc473a-1730-4293-95ba-bec8cf266406",
+      "a3191175-40d4-4f75-aec2-18313600413a",
+      "c53d8fd6-7ed9-4e58-9274-66605d677721",
+      "cc4c55b2-f798-4774-98d4-0a8a1741bfeb",
+      "ca72eb92-080b-40b0-8d8c-c0e142280d0a",
+      "0d8cde22-0146-45ae-a6ff-0354d3bcf476",
+      "f0828136-6ff2-4297-bb9a-69cc54d61148",
+      "1556fd66-1176-46b6-8c43-403c50111078"
+    ],
+    "date": "2026-12-09",
+    "at": 1796827217187
   }
 }

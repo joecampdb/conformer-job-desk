@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="desk.css">
   <script defer src="picks.js"></script>
   <script defer src="pay.js"></script>
+  <script defer src="tracks.js"></script>
   <script defer src="feeds.js"></script>
   <script defer src="snapshots.js"></script>
   <script defer src="qualifications.js"></script>
@@ -46,9 +47,9 @@
       <div class="section-title"><h2>Application queue</h2><button type="button" id="rankInfo" class="text-button">How ranking works</button></div>
       <div class="controls">
         <div class="views" role="group" aria-label="Application list">
-          <button data-view="queue">Queue <b></b></button><button data-view="short">Short forms <b></b></button><button data-view="saved">Saved <b></b></button><button data-view="applied">Applied <b></b></button><button data-view="dismissed">Passed <b></b></button>
+          <button data-view="queue">Queue <b></b></button><button data-view="ms">MS shortlist <b></b></button><button data-view="short">Short forms <b></b></button><button data-view="saved">Saved <b></b></button><button data-view="applied">Applied <b></b></button><button data-view="dismissed">Passed <b></b></button>
         </div>
-        <div class="find"><label class="search"><span aria-hidden="true"></span><input id="search" type="search" aria-label="Search roles, employers, locations or skills" placeholder="Search roles or locations"></label><select id="fit" aria-label="Filter by fit"><option value="">All fit levels</option><option>Prioritize</option><option>Check requirements</option><option>Stretch</option></select></div>
+        <div class="find"><label class="search"><span aria-hidden="true"></span><input id="search" type="search" aria-label="Search roles, employers, locations or skills" placeholder="Search roles or locations"></label><select id="track" aria-label="Filter by career track"><option value="">All career tracks</option></select><select id="fit" aria-label="Filter by fit"><option value="">All fit levels</option><option>Prioritize</option><option>Check requirements</option><option>Stretch</option></select></div>
       </div>
       <div class="desk-grid">
         <div><div class="list-legend"><span id="matchCount"></span><span>Ranked by fit and pay</span></div><div id="jobs"></div></div>

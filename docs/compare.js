@@ -26,6 +26,7 @@
     ["Protein or peptide design", /\b(?:protein|antibody|peptide|biologic) (?:design|engineer\w*|optim\w*|therapeutics?)\b|\bRFdiffusion\b|\b(?:Protein|Ligand|Cyclic)MPNN\b/i],
     ["Peptide chemistry", /\bpeptide (?:chemistry|synthesis|cyclization|modification)s?\b|\bpeptidomimetics?\b/i],
     ["Generative modeling", /\bgenerative\b|\bdiffusion models?\b|\bflow matching\b|\bautoregressive\b|\bRFdiffusion\b/i],
+    ["Discovery informatics", /\bdiscovery informatics\b|\bmolecular registration\b|\b(?:SAR|bioassay) (?:data(?:bases?)?|knowledge graph)\b/i],
     ["Cheminformatics", /\bcheminformatics\b|\bcomputational chem\w*|\bRDKit\b|\bchemical (?:data|descriptors?)\b|\bSMILES\b/i],
     ["Omics analysis", /\bmulti.omics\b|\bomics\b|\bepigen\w*|\bgenom\w*|\btranscriptom\w*|\bRNA.seq\b|\bmethylation\b|\bsingle.cell\b/i]
   ];
@@ -41,6 +42,9 @@
     ["APIs and services",/\bAPIs?\b|\bRESTful\b|\bweb services?\b|\bmicroservices?\b/i],
     ["Automated testing",/\bautomated test\w*|\bunit test\w*|\btest automation\b|\bpytest\b|\bregression test\w*/i],
     ["Continuous integration",/\bCI(?:\s*\/\s*CD)?\b|\bcontinuous integration\b|\bGitHub Actions\b/i],
+    ["Scientific software support",/\b(?:software|technical|customer) support\b|\bsupport(?:ing|ed) (?:software users|customers)\b/i],
+    ["Scientific demos and training",/\b(?:product|software|customer) (?:demo\w*|training)\b|\btrained (?:scientists|users)\b|\bpre[- ]sales\b/i],
+    ["Data pipelines",/\bETL\b|\bdata pipelines?\b|\bdata ingestion\b/i],
     ["Scientific data curation",/\bdata (?:curation|provenance|quality)\b|\bmetadata\b|\bcurat(?:ed|ing) (?:a )?(?:data|structures?)\b/i],
     ["Production software",/\bproduction(?:.quality|.scale|.grade)? (?:software|code|systems?|service\w*|ML|deploy\w*)\b|\bproduction software\b|\bdeployed (?:an? )?(?:API|service|model)\b/i],
     ["Large-model training",/\bpre.training\b|\bpretrained\b|\btrain(?:ing|ed) (?:of )?large models?\b|\blarge.model (?:training|experience)\b/i],

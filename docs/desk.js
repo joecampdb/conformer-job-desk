@@ -4,12 +4,14 @@
   const bands = ["Prioritize", "Check requirements", "Stretch"];
   const picks = window.CONFORMER_PICKS;
   const feeds = window.ConformerFeeds;
+  const tracks = window.ConformerTracks;
   const review = window.ConformerReview;
   const snapshots = window.ConformerSnapshots;
   const trackerKey = "conformer-application-tracker-v1";
   const feedKey = "conformer-employer-feeds-v1";
   const mobile = window.matchMedia("(max-width:700px)");
-  const startingView = new URLSearchParams(location.search).get("view") === "short" ? "short" : "queue";
+  const requestedView = new URLSearchParams(location.search).get("view");
+  const startingView = ["ms","short","saved","applied","dismissed"].includes(requestedView) ? requestedView : "queue";
   let selected = "", view = startingView, refreshing = false, queues = [], visible = [];
   let lastNotice, storageWarning = false;
   const issues = new Map();
@@ -80,8 +82,9 @@
       const current = reviewed && batch?.items?.find(item => item.id === job.id);
       const pay = window.ConformerPay.preferPay(current?.pay, job.pay);
       const salaryFloor = window.ConformerPay.annualFloor(pay);
+      const categories = tracks.forJob({ ...job, tracks:job.tracks ?? current?.tracks });
       const ranked = closed ? null : review?.rank(job);
-      byId.set(job.id,{ ...job,...ranked, pay, salaryFloor, reviewed, listingState:status?.state,
+      byId.set(job.id,{ ...job,...ranked, tracks:categories, pay, salaryFloor, reviewed, listingState:status?.state,
         closed,
         listed:observed && !missing ? batch.date : "", order:byId.size });
     }
@@ -102,15 +105,17 @@
     const item = tracker[job.id] || {};
     if (list === "applied" || list === "dismissed") return item.stage === list;
     if (item.stage === "applied" || item.stage === "dismissed") return false;
+    if (list === "ms") return !job.closed && job.msShortlist === true;
     if (list === "short") return !job.closed && job.effort === "Short form";
     return list === "saved" ? item.saved : !job.closed;
   }
   function matching(list) {
     const query = $("search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const fit = $("fit").value;
+    const fit = $("fit").value, track = $("track").value;
     return queues.filter(job => {
       if (!inView(job,list) || (fit && job.band !== fit)) return false;
-      const haystack = [job.company,job.title,job.location,job.discipline,job.why,job.requirement].join(" ").toLowerCase();
+      if (track && !job.tracks.includes(track)) return false;
+      const haystack = [job.company,job.title,job.location,job.discipline,job.why,job.requirement,...job.tracks.map(key=>tracks.labels[key])].join(" ").toLowerCase();
       return query.every(word => haystack.includes(word));
     });
   }
@@ -200,6 +205,7 @@
       field("Work sample to lead with",job.signal);
     }
     if (job.source === "manual" && manual[job.id]) field("Listing check",manual[job.id].note);
+    field("Career tracks", job.tracks.map(key => tracks.labels[key]).join(" · "));
     field("Application effort",job.effortNote);
     if (job.pay) field("Employer-listed pay",job.pay);
     const meta = el("div",null,"meta");
@@ -233,6 +239,13 @@
       node.setAttribute("aria-pressed",String(node.dataset.view === view));
       node.querySelector("b").textContent = queues.filter(job => inView(job,node.dataset.view)).length;
     });
+    const trackCounts = new Map();
+    for (const job of queues.filter(job => inView(job, view))) {
+      for (const key of job.tracks) trackCounts.set(key, (trackCounts.get(key) || 0) + 1);
+    }
+    for (const option of $("track").options) {
+      if (option.value) option.textContent = tracks.labels[option.value] + " (" + (trackCounts.get(option.value) || 0) + ")";
+    }
     visible = matching(view);
     if (!visible.some(job => job.id === selected)) selected = visible[0]?.id || "";
     const detail = $("detail"), list = $("jobs");
@@ -245,12 +258,13 @@
       if (job.id === selected && mobile.matches) { list.append(detail); detail.classList.add("mobile-detail"); }
     });
     if (!visible.length) {
-      const msg = $("search").value || $("fit").value ? "No roles match these filters. Clear the search or choose All fit levels." :
-        {queue:"Your queue is clear. Refresh listings or explore Sources.",short:"No remaining roles with a verified short form.",saved:"Select Save role on an opening to keep it here.",applied:"After you submit an application, mark it applied to track it here.",dismissed:"Roles you pass on will appear here."}[view];
+      const msg = $("search").value || $("fit").value || $("track").value ? "No roles match this selection. Try another track, fit level or search." :
+        {queue:"Your queue is clear. Refresh listings or explore Sources.",ms:"No remaining MS shortlist openings. Check the full queue for more roles.",short:"No remaining roles with a verified short form.",saved:"Select Save role on an opening to keep it here.",applied:"After you submit an application, mark it applied to track it here.",dismissed:"Roles you pass on will appear here."}[view];
       list.append(el("p",msg,"empty"));
     }
     $("matchCount").textContent = visible.length + (visible.length === 1 ? " opening" : " openings");
-    $("nextApply").disabled = !["queue","short","saved"].includes(view) || !visible.some(job => !job.closed && !tracker[job.id]?.opened);
+    $("makeBatch").disabled = !["queue","ms","short","saved"].includes(view) || !visible.some(job => !job.closed);
+    $("nextApply").disabled = !["queue","ms","short","saved"].includes(view) || !visible.some(job => !job.closed && !tracker[job.id]?.opened);
     renderDetail(active);
   }
   const additional = [
@@ -310,7 +324,12 @@
     });
   }
   document.querySelectorAll("[data-view]").forEach(node=>node.addEventListener("click",()=>{
-    view = node.dataset.view; selected = ""; render();
+    view = node.dataset.view;
+    const url = new URL(location.href);
+    if (view === "queue") url.searchParams.delete("view");
+    else url.searchParams.set("view", view);
+    history.replaceState(null, "", url);
+    selected = ""; render();
   }));
   document.addEventListener("conformer:confirmed",event=>{
     if (!Array.isArray(event.detail)) return;
@@ -328,9 +347,19 @@
     render();
     notice(added ? "Recorded " + added + " confirmed application" + (added===1?".":"s.") : "No new confirmed applications to record.");
   });
+  for (const [key,label] of Object.entries(tracks.labels)) $("track").add(new Option(label,key));
+  const initialTrack = new URLSearchParams(location.search).get("track");
+  if (Object.hasOwn(tracks.labels, initialTrack)) $("track").value = initialTrack;
+  $("track").addEventListener("change", () => {
+    const url = new URL(location.href);
+    if ($("track").value) url.searchParams.set("track", $("track").value);
+    else url.searchParams.delete("track");
+    history.replaceState(null, "", url);
+    render();
+  });
   $("search").addEventListener("input",render); $("fit").addEventListener("change",render);
   $("refresh").addEventListener("click",()=>refresh()); $("refreshSources").addEventListener("click",()=>refresh());
-  $("makeBatch").addEventListener("click",()=>window.ConformerBatch.open(collect().filter(j=>inView(j,"queue")),application));
+  $("makeBatch").addEventListener("click",()=>window.ConformerBatch.open(visible.filter(job=>!job.closed),application));
   $("nextApply").addEventListener("click",()=>{
     const next = visible.find(job=>!job.closed && !tracker[job.id]?.opened);
     if (next) application(next,"Apply").click();

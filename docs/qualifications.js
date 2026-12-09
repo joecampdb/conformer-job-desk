@@ -189,3 +189,10 @@ window.CONFORMER_AUDIT = {
     "limitation": ""
   }
 };
+
+// Reviewed listings also supply the requirements and work description used by My fit.
+for (const job of window.CONFORMER_PICKS) {
+  if (!window.CONFORMER_AUDIT[job.id]) {
+    window.CONFORMER_AUDIT[job.id] = { required:job.requirement, work:job.why, checked:job.checked };
+  }
+}

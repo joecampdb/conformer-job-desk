@@ -59,9 +59,35 @@ const manualSignals = {
   "ut-austin-49223": /Computational Biology and Protein Modeling/i
 };
 
+const careersPages = {
+  "cdd-applications-scientist": "https://www.collaborativedrug.com/careers",
+  "cdd-informatics-ml-engineer": "https://www.collaborativedrug.com/careers",
+  "nanome-apps-computational-chemist": "https://nanome.ai/careers"
+};
+const pfizerId = "pfizer-4959328";
+const abbvieId = "abbvie-3743990017066596";
+
+function hasPostingLink(html, page, posting) {
+  const target = new URL(posting);
+  const markup = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  for (const [, href] of markup.matchAll(/<a\b[^>]*?\shref\s*=\s*["']([^"']+)["']/gi)) {
+    let link;
+    try { link = new URL(href, page); } catch { continue; }
+    if (link.origin === target.origin && link.pathname === target.pathname) return true;
+  }
+  return false;
+}
+
+function applicationStatus(open) {
+  return open ? { state: "listed", note: "Employer marks this requisition open for applications." }
+    : { state: "closed", note: "Employer marks this requisition closed to applications." };
+}
+
 export async function checkManual(job, fetchPage, now) {
   const primary = job.listing || job.url;
-  const url = {
+  const url = careersPages[job.id] || {
+    [pfizerId]: "https://pfizer.wd1.myworkdayjobs.com/wday/cxs/pfizer/PfizerCareers/job/United-States---Connecticut---Groton/Senior-ML-AI-Cheminformatics-Scientist_4959328-1",
+    [abbvieId]: "https://api.smartrecruiters.com/v1/companies/AbbVie/postings/3743990017066596",
     "ut-austin-49223":"https://utaustin.wd1.myworkdayjobs.com/wday/cxs/utaustin/utstaff/job/Research-Engineering--Scientist-Assitant---Computational-Biology-and-Protein-Modeling_R_00049223",
     "az-r261783":"https://careers.astrazeneca.com/job/-/-/7684/101927379408"
   }[job.id] || primary;
@@ -72,19 +98,33 @@ export async function checkManual(job, fetchPage, now) {
     signal: AbortSignal.timeout(15000),
     headers: { Accept: "application/json, text/html;q=0.9", "User-Agent":"Conformer open jobs monitor" }
   });
-  const samePage = response.url ? new URL(response.url).pathname === new URL(url).pathname : true;
-  if (samePage && url === primary && (response.status === 404 || response.status === 410)) {
+  const requested = new URL(url);
+  const received = response.url ? new URL(response.url) : requested;
+  const samePage = received.origin === requested.origin && received.pathname === requested.pathname;
+  const unconfirmed = { state: "unconfirmed", note: "Employer portal requires a manual check." };
+  if (samePage && !careersPages[job.id] && url === primary && (response.status === 404 || response.status === 410)) {
     return { state: "closed", note: "Employer posting returned " + response.status + "." };
   }
-  if (!response.ok) return { state: "unconfirmed", note: "Employer portal requires a manual check." };
+  if (!response.ok) return unconfirmed;
   // Strip scripts, templates and styles before examining visible employer language.
   const html = await response.text();
-  if (job.id === "ut-austin-49223") {
-    const info = JSON.parse(html).jobPostingInfo;
-    if (info?.jobReqId === "R_00049223" && typeof info.canApply === "boolean") {
-      return info.canApply ? { state:"listed", note:"Employer marks this requisition open for applications." }
-        : { state:"closed", note:"Employer marks this requisition closed to applications." };
+  if (careersPages[job.id]) {
+    return samePage && hasPostingLink(html, url, primary)
+      ? { state: "listed", note: "Employer links to the role from its current careers page." }
+      : unconfirmed;
+  }
+  if (job.id === "ut-austin-49223" || job.id === pfizerId || job.id === abbvieId) {
+    if (!samePage) return unconfirmed;
+    let payload;
+    try { payload = JSON.parse(html); } catch { return unconfirmed; }
+    if (job.id === abbvieId) {
+      return String(payload?.id) === "3743990017066596" && typeof payload.active === "boolean"
+        ? applicationStatus(payload.active) : unconfirmed;
     }
+    const requisition = job.id === pfizerId ? "4959328" : "R_00049223";
+    const info = payload?.jobPostingInfo;
+    return info?.jobReqId === requisition && typeof info.canApply === "boolean"
+      ? applicationStatus(info.canApply) : unconfirmed;
   }
   if (job.id === "wistar-1097") {
     const payload = html.match(/<script\b[^>]+id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
@@ -135,6 +175,7 @@ async function main() {
   }
   globalThis.window = {};
   await import("../docs/pay.js");
+  await import("../docs/tracks.js");
   await import("../docs/feeds.js");
   await import("../docs/picks.js");
   const feeds = window.ConformerFeeds;

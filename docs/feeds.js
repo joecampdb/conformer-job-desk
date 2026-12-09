@@ -7,7 +7,9 @@
     ["xairatherapeutics", "Xaira Therapeutics", "greenhouse"],
     ["lilasciences", "Lila Sciences", "greenhouse"],
     ["radical-numerics", "Radical Numerics", "ashby"],
-    ["chaidiscovery", "Chai Discovery", "ashby"]
+    ["chaidiscovery", "Chai Discovery", "ashby"],
+    ["genesis-molecular-ai", "Genesis Molecular AI", "ashby"],
+    ["axiombio", "Axiom", "ashby"]
   ];
   const sources = boards.map(([id, company, provider]) => Object.freeze({
     id, company, provider,
@@ -27,6 +29,8 @@
     "Computational biology": "Show a reproducible analysis and one quality check that changed your interpretation."
   };
   const relevantTitle = /\b(?:computational (?:chem(?:ist|istry)|biolog(?:ist|y)|protein|scientist)|molecular (?:model(?:l?ing|er)?|simulations?|dynamics|design)|biophysic(?:s|ist)|bioinformatic(?:s|ian)|force field|protein (?:design|model(?:l?ing)?|structure prediction)|cheminformatics|structure[- ]based design|scientific machine learning|scientific software|scientific products|BioML|AI (?:Bio|in Residence)|(?:AI|ML|machine learning|research) (?:research )?(?:scientist|engineer)|research data (?:engineer|scientist)|data associate|computational associate)\b/i;
+  const trackTitle = /\b(?:applications? (?:scientist|engineer|specialist)|solutions? (?:scientist|engineer|consultant)|(?:discovery|scientific|chemical) informatics|chemoinformatic(?:s|ian)|CADD|SBDD|computational medicinal chemist|scientific computing)\b/i;
+  const commercialTitle = /\b(?:sales representative|sales development|account (?:executive|manager)|business development)\b/i;
   const unsuitableTitle = /\b(?:senior|sr\.?|principal|lead|director|head|vp|vice president|manager|postdoc(?:toral)?|intern(?:ship)?|co[- ]?op|talent community|materials|condensed matter|soft matter|assay development|lab automation|platform operations|security|biosecurity|safety|infrastructure|performance optimization|scientific literature)\b|\bstaff (?:engineer|scientist)\b/i;
 
   // Location names without country codes are common on public US job boards.
@@ -84,7 +88,8 @@
   function makeRecord(source, job, now, key) {
     const ashby = source.provider === "ashby";
     const title = job.title.trim();
-    if (!relevantTitle.test(title) || unsuitableTitle.test(title)) return null;
+    if (unsuitableTitle.test(title) || commercialTitle.test(title) ||
+        (!relevantTitle.test(title) && !trackTitle.test(title))) return null;
     let location = (ashby ? job.location : job.location?.name) || "";
     if (ashby && !usLocation(location, job.address?.postalAddress?.addressCountry)) {
       const alternative = (job.secondaryLocations || []).find(entry => usLocation(entry.location || "", entry.address?.postalAddress?.addressCountry));
@@ -96,10 +101,18 @@
       location = [location, office.location].filter(Boolean).join(" · ");
     }
     if (!location) return null;
-    const description = (ashby ? job.descriptionPlain : readable(job.content || "")).replace(/\r\n?/g, "\n");
-    const discipline = science.find(([, pattern]) => pattern.test(title)) || science.find(([, pattern]) => pattern.test(description));
-    if (!discipline) return null;
-    const match = title.match(discipline[1]) || description.match(discipline[1]);
+    const description = (ashby ? job.descriptionPlain || "" : readable(job.content || "")).replace(/\r\n?/g, "\n");
+    const work = window.ConformerTracks.roleText(description);
+    const tracks = window.ConformerTracks.forJob({ title, work });
+    if (trackTitle.test(title)) {
+      const applicationRole = /\b(?:applications?|solutions?) (?:scientist|engineer|consultant|specialist)\b/i.test(title);
+      if (!tracks.length || (applicationRole && !tracks.includes("applications-science"))) return null;
+    }
+    const scientificText = trackTitle.test(title) ? work : description;
+    const topic = science.find(([, pattern]) => pattern.test(title)) || science.find(([, pattern]) => pattern.test(scientificText));
+    if (!topic && !tracks.length) return null;
+    const discipline = topic ? topic[0] : window.ConformerTracks.labels[tracks[0]];
+    const match = topic && (title.match(topic[1]) || scientificText.match(topic[1]));
     const pay = window.ConformerPay.fromPosting(job, description, source.provider);
     const checked = localDate(now);
     const date = ashby ? job.publishedAt : job.updated_at;
@@ -109,8 +122,11 @@
     return {
       id: source.id + "-" + key, source: source.id, company: source.company, title, location,
       url: source.url + (ashby ? "/" : "/jobs/") + key,
-      discipline: discipline[0], ...qualifications(description), signal: workSamples[discipline[0]],
-      why: "The employer’s posting mentions " + match[0].toLowerCase() + "." + publishedOrUpdated,
+      discipline, tracks, ...qualifications(description),
+      signal: tracks.includes("applications-science")
+        ? "Show a molecular modeling workflow you could demonstrate to a customer, and explain how you would validate its output."
+        : workSamples[discipline] || "Show a reproducible discovery workflow and the research decision it supports.",
+      why: (match ? "The employer’s posting mentions " + match[0].toLowerCase() : "The role fits " + discipline.toLowerCase()) + "." + publishedOrUpdated,
       ...(pay ? { pay } : {}), checked
     };
   }
