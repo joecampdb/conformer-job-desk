@@ -2,6 +2,9 @@
   "use strict";
 
   const boards = [
+    ["owkin", "Owkin", "ashby"],
+    ["agency", "Meridial", "greenhouse"],
+    ["prolificacademicltd", "Prolific", "greenhouse"],
     ["schrdinger", "Schrödinger", "greenhouse"],
     ["billiontoone", "BillionToOne", "greenhouse"],
     ["profluent", "Profluent", "greenhouse"],
@@ -94,8 +97,10 @@
   function makeRecord(source, job, now, key) {
     const ashby = source.provider === "ashby";
     const title = job.title.trim();
+    const support = source.id === "owkin" && /customer support engineer/i.test(title);
+    const trainer = source.id === "agency" && /^(?:biology|chemistry|science|biophysics|bioinformatics|computational chemistry) specialist\s*[-–]\s*freelance ai trainer/i.test(title);
     if (unsuitableTitle.test(title) || commercialTitle.test(title) ||
-        (!relevantTitle.test(title) && !trackTitle.test(title))) return null;
+        (!support && !trainer && !relevantTitle.test(title) && !trackTitle.test(title))) return null;
     let location = (ashby ? job.location : job.location?.name) || "";
     if (ashby && !usLocation(location, job.address?.postalAddress?.addressCountry)) {
       const alternative = (job.secondaryLocations || []).find(entry => usLocation(entry.location || "", entry.address?.postalAddress?.addressCountry));
@@ -116,8 +121,9 @@
     }
     const scientificText = trackTitle.test(title) ? work : description;
     const topic = science.find(([, pattern]) => pattern.test(title)) || science.find(([, pattern]) => pattern.test(scientificText));
-    if (!topic && !tracks.length) return null;
-    const discipline = topic ? topic[0] : window.ConformerTracks.labels[tracks[0]];
+    if (trainer && /workplace type:\s*remote/i.test(description)) location += " · Remote";
+    if (!topic && !tracks.length && !trainer && !support) return null;
+    const discipline = trainer ? "Freelance BioML" : support ? "Biopharma software" : topic ? topic[0] : window.ConformerTracks.labels[tracks[0]];
     const match = topic && (title.match(topic[1]) || scientificText.match(topic[1]));
     const pay = window.ConformerPay.fromPosting(job, description, source.provider);
     const checked = localDate(now);
