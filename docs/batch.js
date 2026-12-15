@@ -41,7 +41,7 @@
       const target = application(job,"Employer form","row-apply");
       box.type = "checkbox"; box.checked = tiers.indexOf(job.band) < 2; box.onchange = update;
       Object.assign(box.dataset,{batchId:job.id,company:job.company,title:job.title,url:target.href});
-      const words = el("span"); words.append(el("strong",job.title),el("small",job.company+" · "+job.band));
+      const words = el("span"); words.append(el("strong",job.title),el("small",[job.company, job.location, job.band].filter(Boolean).join(" · ")));
       label.append(box,words); row.append(label,target); list.append(row);
       rows.push({box,job,url:target.href});
     }
@@ -51,7 +51,7 @@
       catch { const text = el("textarea"); text.readOnly = true; text.value = links; dialog.append(text); text.select(); }
     };
     const help = el("a","Set up the Chrome / Edge helper"); help.href="#helper"; help.onclick=()=>dialog.close();
-    const intro = el("p","The first two tiers are preselected. With this list open, click the Conformer extension and choose Use selected batch. It checks which forms can be submitted together.");
+    const intro = el("p","The first two tiers are preselected. With this list open, click the Conformer extension and choose Use selected batch. In shared-PDF mode, one click can fill and submit eligible checked forms.");
     dialog.append(close,heading,intro,choices,summary,list,copy,document.createTextNode("  "),help);
     document.body.append(dialog); update(); dialog.showModal();
   }

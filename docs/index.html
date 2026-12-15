@@ -15,6 +15,7 @@
   <script defer src="compare.js"></script>
   <script defer src="batch.js"></script>
   <script defer src="desk.js"></script>
+  <script defer src="related.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to workspace</a>
@@ -35,7 +36,7 @@
           <div class="profile"><span class="indicator"></span> Structural bioinformatics <span class="sep">/</span> MS</div>
           <h1>Molecular job desk</h1>
           <p>U.S. industry roles in molecular modeling, biophysics and scientific machine learning, ranked for early-career scientists.</p>
-          <div class="hero-actions"><button class="lime" id="makeBatch">Build application batch</button><button class="outline-dark" id="nextApply">Open next application</button><button class="outline-dark" id="refresh">Refresh listings</button></div>
+          <div class="hero-actions"><button class="lime" id="makeBatch">Build application batch</button><button class="outline-dark" id="findRelated">Find related roles</button><button class="outline-dark" id="nextApply">Open next application</button><button class="outline-dark" id="refresh">Refresh listings</button></div>
         </div>
         <figure class="specimen">
           <img src="assets/ubiquitin.png" alt="Ribbon rendering of the folded ubiquitin protein" width="720" height="450">
@@ -70,10 +71,24 @@
       <ol><li>Download and extract the ZIP on your computer.</li><li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>. Turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, and select the folder containing <code>manifest.json</code>.</li><li>Open the helper and save your contact details and the exact veteran-status answers you want to reuse.</li></ol>
       <a class="green" href="application-helper.zip" download>Download form helper</a></div>
       <div class="helper-card"><p class="kicker">On an employer’s form</p><h2>Fill, review, submit</h2><p>Use the extension on the application tab. Preview the matches, fill the recognized fields, and review the employer’s form. You control the final submission.</p><p>Veteran status and protected-veteran status have separate settings. The helper leaves unfamiliar wording and existing answers for you to review. Your saved answers stay in this browser profile.</p><p>After submitting, return to the desk and choose <strong>Mark applied &amp; next</strong>.</p></div></div>
-      <div class="helper-card batch-help"><h2>Submit a batch</h2><p>Choose <strong>Build application batch</strong> on the desk. Select the fit tiers and roles, then open the helper on that desk and choose <strong>Use selected batch</strong>. In the batch window, choose one shared PDF or select <strong>One PDF per role</strong> and pick your job-ID-named files. Check and prepare forms, finish any employer questions, then click <strong>Apply to ready forms</strong> to submit the ready Greenhouse applications together. Other portals have direct application links.</p></div>
+      <div class="helper-card batch-help"><h2>Submit a batch</h2><p>Choose <strong>Build application batch</strong> on the desk. Select the fit tiers and roles, then open the helper on that desk and choose <strong>Use selected batch</strong>. In the batch window, choose one shared PDF or select <strong>One PDF per role</strong> and pick your job-ID-named files. In shared-PDF mode, review the checked employers and choose <strong>Fill and submit selected forms</strong>. The helper fills saved answers and submits each eligible form. Employer-specific questions stay open for review. You can also prepare forms and review them before a separate submission. Other portals have direct application links.</p></div>
     </section>
   </main>
   <footer class="wrap"><span>Conformer</span><span>Your queue is saved in this browser.</span></footer>
+  <dialog id="relatedDialog" aria-labelledby="relatedHeading">
+    <button type="button" class="dialog-close" id="relatedClose" aria-label="Close">×</button>
+    <h2 id="relatedHeading">Find related Greenhouse roles</h2>
+    <p>Search U.S. openings beyond the ranked queue by job title. These include adjacent software and data jobs at life-science and health-tech employers. Qualifications require individual review.</p>
+    <label>Role family <select id="relatedFamily"><option value="">All related families</option></select></label>
+    <label>Title, employer or location <input type="search" id="relatedTerm" placeholder="e.g. bioinformatics"></label>
+    <label><input type="checkbox" id="relatedSenior"> Include senior and leadership roles</label>
+    <details><summary>Additional employer boards</summary>
+      <label>Greenhouse board URLs, one per line <textarea rows="3" id="relatedBoards" placeholder="https://job-boards.greenhouse.io/profluent"></textarea></label>
+      <p class="muted">Add companies for this search, then refresh boards. Only direct Greenhouse postings appear.</p>
+    </details>
+    <p id="relatedCount" role="status"></p><p class="muted" id="relatedErrors"></p>
+    <div class="detail-actions"><button class="green" id="relatedReview" disabled>Review matches</button><button class="outline" id="relatedReload">Refresh boards</button></div>
+  </dialog>
   <dialog id="rankDialog"><button class="dialog-close" id="closeRank" aria-label="Close">×</button><h2>How ranking works</h2>
     <p>We reviewed each featured posting and ranked it by degree access, required experience, and the work you would actually do. A structural bioinformatics MS is the starting profile. Years of professional experience are assessed separately.</p>
     <dl><dt>Prioritize</dt><dd>The degree route is accessible and the role offers relevant work. Check its specific skills and terms.</dd><dt>Check requirements</dt><dd>The scientific fit is promising. A work sample, experience threshold or unreviewed requirement could decide eligibility.</dd><dt>Stretch</dt><dd>The posting asks for an advanced research record, a PhD, or substantial experience.</dd></dl>

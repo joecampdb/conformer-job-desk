@@ -3,6 +3,12 @@
 
   const boards = [
     ["schrdinger", "Schrödinger", "greenhouse"],
+    ["billiontoone", "BillionToOne", "greenhouse"],
+    ["profluent", "Profluent", "greenhouse"],
+    ["quotient", "Quotient Therapeutics", "greenhouse"],
+    ["noetik", "Noetik", "greenhouse"],
+    ["natera", "Natera", "greenhouse"],
+    ["ginkgobioworks", "Ginkgo Bioworks Inc.", "greenhouse"],
     ["manifoldbio", "Manifold Bio", "greenhouse"],
     ["xairatherapeutics", "Xaira Therapeutics", "greenhouse"],
     ["lilasciences", "Lila Sciences", "greenhouse"],
@@ -164,5 +170,5 @@
       clearTimeout(timer);
     }
   }
-  window.ConformerFeeds = Object.freeze({ sources: Object.freeze(sources), refresh });
+  window.ConformerFeeds = Object.freeze({ sources: Object.freeze(sources), refresh, usLocation });
 })();

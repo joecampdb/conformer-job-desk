@@ -113,7 +113,7 @@
       const input=form.querySelector('input[type=file]#resume');
       const group=form.querySelector('[aria-labelledby="upload-label-resume"]');
       const existing=(group && fileName(group)) || input?.files?.[0]?.name;
-      if (file.tailored && (existing || group?.querySelector("textarea")?.value)) {
+      if (file.verifyAttachment && (existing || group?.querySelector("textarea")?.value)) {
         const attached = input?.files?.[0];
         if (attached && attached.name === file.name && attached.size <= 10*1024*1024) {
           attachmentVerified = (await fileDigest(attached)) === file.digest;
@@ -129,7 +129,7 @@
         await pause(450);
       }
     }
-    if (file?.tailored && !attachmentVerified) return {issue:"The employer’s résumé upload is unavailable. Check its form."};
+    if (file?.verifyAttachment && !attachmentVerified) return {issue:"The employer’s résumé upload is unavailable. Check its form."};
     return { ...await inspect(job,profile,file?.name || "",file?.digest), attachmentVerified };
   }
   async function send(job,profile,expectedFile,signature,expectedDigest) {

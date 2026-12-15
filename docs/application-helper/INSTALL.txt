@@ -34,7 +34,14 @@ Send a selected batch
    and choose the generated PDFs together. Each role-specific filename must
    match the Conformer job ID exactly (for example, schrdinger-8008663003.pdf).
    A missing, duplicate or invalid PDF blocks that row. A file or mode
-   change requires fresh preparation. Click Prepare selected forms. Grant Greenhouse access if you want to use its hosted forms.
+   change requires fresh preparation. For a single action, choose One shared
+   PDF, select your PDF and review the checked employers. Click Fill and submit
+   selected forms to fill and send each eligible application immediately.
+   This uses the first name, last name and email in Saved answers. The helper
+   reports confirmed, needs review and awaiting confirmation separately.
+   New background tabs close after confirmed receipt. Forms needing review,
+   uncertain receipts and tabs you are actively viewing remain open.
+   To preview each prepared form first, click Prepare selected forms. Grant Greenhouse access if you want to use its hosted forms.
    The browser opens each selected, supported application. An employer may
    receive your attachment during this preparation step.
 3. Use Review form to check the actual answers and resolve employer questions.

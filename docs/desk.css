@@ -202,3 +202,9 @@ input[type=checkbox] { accent-color: var(--accent); }
   .role-pick { text-decoration: underline; text-decoration-color: #75989c; text-underline-offset: .2em; }
   .dialog-close { min-width: 44px; min-height: 44px; }
 }
+
+#relatedDialog label { display:block; margin:.75rem 0; }
+#relatedDialog select, #relatedTerm { display:block; width:100%; margin-top:.35rem; min-height:44px; }
+#relatedTerm { padding:.5rem .75rem; color:var(--ink); background:var(--surface); border:1px solid var(--edge); border-radius:6px; }
+
+#relatedBoards { display:block; width:100%; padding:.6rem; font:inherit; margin-top:.4rem; }
