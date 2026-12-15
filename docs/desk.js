@@ -13,6 +13,7 @@
   const requestedView = new URLSearchParams(location.search).get("view");
   const startingView = ["ms","short","saved","applied","dismissed"].includes(requestedView) ? requestedView : "queue";
   let selected = "", view = startingView, refreshing = false, queues = [], visible = [];
+  let expandedMobileRole = "";
   let lastNotice, storageWarning = false;
   const issues = new Map();
 
@@ -146,7 +147,12 @@
     return node;
   }
   function pickJob(job,focusDetail) {
+    if (mobile.matches) expandedMobileRole = expandedMobileRole === job.id ? "" : job.id;
     selected = job.id; render();
+    if (mobile.matches && !expandedMobileRole) {
+      $("jobs").querySelector(".role.selected .role-pick")?.focus({preventScroll:true});
+      return;
+    }
     if (focusDetail) {
       const detail = $("detail");
       detail.tabIndex = -1;
@@ -162,7 +168,8 @@
     const middle = el("div");
     const heading = el("h3");
     const title = button(job.title,"role-pick",() => pickJob(job,true));
-    title.setAttribute("aria-controls","detail"); title.setAttribute("aria-pressed",String(job.id === selected));
+    title.setAttribute("aria-controls","detail"); if (mobile.matches) title.setAttribute("aria-expanded",String(job.id === expandedMobileRole));
+    else title.setAttribute("aria-pressed",String(job.id === selected));
     heading.append(title);
     const chips = el("div",null,"chips"), state = tracker[job.id] || {};
     chips.append(badge(job));
@@ -173,10 +180,12 @@
     if (state.opened && !state.stage) chips.append(el("span","Opened","state"));
     if (state.saved && view === "queue") chips.append(el("span","Saved","state"));
     middle.append(el("div",job.company,"company"),heading,el("p",job.location,"location"));
-    if (job.pay) middle.append(el("p",job.pay,"location"));
     middle.append(chips);
     row.append(order,middle);
-    if (!job.closed && state.stage !== "applied") row.append(application(job,"Apply","row-apply"));
+    const offer = el("div",null,"offer");
+    offer.append(el("p", job.pay || "Pay not listed", job.pay ? "salary" : "salary undisclosed"));
+    if (!job.closed && state.stage !== "applied") offer.append(application(job,"Apply","row-apply"));
+    row.append(offer);
     return row;
   }
   function advance(job,stage) {
@@ -194,6 +203,7 @@
     const state = tracker[job.id] || {};
     const head = el("div",null,"detail-head");
     head.append(el("div",job.company,"company"),el("h2",job.title),el("p",job.location,"location"));
+    if (job.pay) head.append(el("p",job.pay,"salary"));
     const body = el("div",null,"detail-body"), fields = el("dl",null,"detail-fields");
     function field(name,value) { if (value) fields.append(el("dt",name),el("dd",value)); }
     if (!review?.details(job,field,fields)) {
@@ -207,7 +217,6 @@
     if (job.source === "manual" && manual[job.id]) field("Listing check",manual[job.id].note);
     field("Career tracks", job.tracks.map(key => tracks.labels[key]).join(" · "));
     field("Application effort",job.effortNote);
-    if (job.pay) field("Employer-listed pay",job.pay);
     const meta = el("div",null,"meta");
     meta.append(el("span",(job.reviewed ? "Requirements reviewed " : "Feed checked ") + day(job.checked)));
     if (job.reviewed && job.listed) meta.append(document.createTextNode(" · Listed " + day(job.listed)));
@@ -248,6 +257,7 @@
     }
     visible = matching(view);
     if (!visible.some(job => job.id === selected)) selected = visible[0]?.id || "";
+    if (expandedMobileRole !== selected) expandedMobileRole = "";
     const detail = $("detail"), list = $("jobs");
     document.querySelector(".desk-grid").append(detail);
     detail.classList.remove("mobile-detail");
@@ -265,7 +275,7 @@
     $("matchCount").textContent = visible.length + (visible.length === 1 ? " opening" : " openings");
     $("makeBatch").disabled = !["queue","ms","short","saved"].includes(view) || !visible.some(job => !job.closed);
     $("nextApply").disabled = !["queue","ms","short","saved"].includes(view) || !visible.some(job => !job.closed && !tracker[job.id]?.opened);
-    renderDetail(active);
+    renderDetail(mobile.matches && !expandedMobileRole ? null : active);
   }
   const additional = [
     ["AstraZeneca","Search US R&D and AI roles","https://careers.astrazeneca.com/search-jobs"],
