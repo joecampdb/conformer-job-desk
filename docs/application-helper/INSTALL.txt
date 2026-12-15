@@ -57,3 +57,7 @@ Send a selected batch
 Saved answers stay in this browser profile. To remove one, clear its input
 or choose "Leave for me" and save. Uninstalling the extension deletes its
 saved answers. Keep the extracted folder in place while using the extension.
+
+Daily auto-apply (Chrome or Edge running)
+
+Open Daily auto-apply from the extension. Save contact details and explicitly enable a chosen PDF. Every hour the extension checks first publication dates for the current Eastern day. Six distinct eligible postings trigger a batch. Open its background review tab for receipts or required questions. Pause to stop subsequent submissions and clear the selected PDF.

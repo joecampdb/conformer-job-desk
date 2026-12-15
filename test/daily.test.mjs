@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createRequire} from "node:module";
+const {scan,clock,candidate,suitable}=createRequire(import.meta.url)("../docs/application-helper/daily.js");
+test("daily scan is disabled by default, requires six new distinct roles, and dispatches each once",async()=>{
+  const local={},session={},tabs=[],now=Date.now();
+  const job=i=>({id:i,internal_job_id:i,first_published_at:new Date(now).toISOString(),absolute_url:"https://job-boards.greenhouse.io/noetik/jobs/"+i,title:"Computational Biology Scientist",location:{name:"Remote, United States"},content:"MS in bioinformatics.",company_name:"Noetik"});
+  const board=Array.from({length:5},(_,i)=>job(i+1));
+  const storage=data=>({get:async keys=>Object.fromEntries([keys].flat().map(k=>[k,data[k]])),set:async o=>Object.assign(data,o)});
+  Object.defineProperty(globalThis,"navigator",{configurable:true,value:{locks:{request:async(k,o,fn)=>fn(true)}}});
+  globalThis.chrome={storage:{local:storage(local),session:storage(session)},runtime:{getURL:x=>x},tabs:{create:async x=>tabs.push(x)}};
+  globalThis.fetch=async url=>({ok:true,json:async()=>url.endsWith("/jobs")?{jobs:url.includes("/noetik/")?board:[]}:board.find(j=>url.endsWith("/"+j.id))});
+  await scan();assert.equal(local.dailyRun,undefined);
+  local.dailyConfig={token:"chosen"};await scan();assert.equal(tabs.length,0);
+  board.push({...job(9),internal_job_id:1});await scan();assert.equal(tabs.length,0);
+  board.push(job(6));await scan();assert.equal(tabs.length,1);assert.equal(Object.values(session)[0].jobs.length,6);
+  await scan();assert.equal(tabs.length,1);board.push(job(7));await scan();assert.equal(tabs.length,2);assert.equal(Object.values(session)[1].jobs.length,1);
+  assert.equal(candidate("noetik",{...job(1),first_published_at:"2020-01-01",updated_at:new Date(now).toISOString()},now),false);
+  assert.equal(suitable({...job(1),content:"MS in bioinformatics. PhD required."}),false);
+  assert.equal(suitable({...job(1),location:{name:"Remote, Canada"}}),false);
+  assert.equal(local.dailyRun.day,clock.format(now));
+});

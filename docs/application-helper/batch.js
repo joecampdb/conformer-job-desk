@@ -125,13 +125,19 @@ async function inspectOne(row,file,prepare) {
       prepare ? [row.job,profile,file] : [row.job,profile,row.expectedFile || "",row.expectedDigest]);
   } catch { row.report={issue:"Form unavailable. Review it on the employer’s tab."}; }
 }
+async function dailyAuthorized() {
+  if (!batch.dailyToken) return true;
+  const {dailyConfig,answers} = await chrome.storage.local.get(["dailyConfig","answers"]);
+  const today = new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(Date.now());
+  return today===batch.day && dailyConfig?.token===batch.dailyToken && dailyConfig.identity.every((value,i)=>value===answers?.[["firstName","lastName","email"][i]]);
+}
 async function prepareSelected(submit) {
   const selected=rows.filter(r=>r.selected && r.job.supported && !r.ledger);
   const tailored=el("pdfMode").value==="tailored";
   if (!selected.length) return;
   if (submit && (tailored || !el("resume").files.length)) throw Error("Choose one shared PDF first.");
   // Call immediately within the original button gesture, including first-time permission prompts.
-  if (!await chrome.permissions.request(permission)) throw Error("Greenhouse access was not granted. Employer links still work.");
+  if (!(batch.dailyToken ? await chrome.permissions.contains(permission) : await chrome.permissions.request(permission))) throw Error("Greenhouse access was not granted. Employer links still work.");
   profile=(await chrome.storage.local.get("answers")).answers || {};
   if (submit && ["firstName","lastName","email"].some(k=>!String(profile[k] || "").trim())) {
     throw Error("Save your first name, last name and email in the helper before using Fill and submit.");
@@ -139,6 +145,7 @@ async function prepareSelected(submit) {
   const files=tailored ? rolePdfFiles(el("rolePdfs").files) : null;
   const shared=tailored ? null : await encodeFile(el("resume").files[0],submit);
   for (const row of selected) {
+    if (batch.dailyToken && !await dailyAuthorized()) throw Error("Scheduled sending stopped. Check Daily auto-apply settings.");
     const alreadyOpen=!!row.tabId;
     el("status").textContent="Preparing "+row.job.company+" · "+row.job.title;
     row.needsPreparation=true;
@@ -227,6 +234,7 @@ async function applyOne(row) {
   await navigator.locks.request(key, async()=>{
     row.ledger=await ledger(job);if (row.ledger) return;
     if(row.needsPreparation || !row.readyDocument || !row.report?.signature) return;
+    if (batch.dailyToken && !await dailyAuthorized()) return;
     const holding={state:"attempted",at:new Date().toISOString(),tabId:row.tabId};
     // Persist before crossing the submission boundary, including if the browser closes mid-click.
     await chrome.storage.local.set({[key]:holding});row.ledger=holding;
@@ -288,6 +296,21 @@ el("resume").onchange=el("rolePdfs").onchange=el("pdfMode").onchange=selectionCh
     const record=job.supported ? await ledger(job) : null;
     rows.push({job,selected:job.supported && !record,tabId:batch.tabs?.[job.id] || (record?.state==="attempted" ? record.tabId : null),
       expectedFile:batch.expectedFiles?.[job.id] || "",needsPreparation:batch.pdfMode==="tailored" || !!batch.selectionChanged,ledger:record});
+  }
+  if(batch.dailyToken && !batch.started && await dailyAuthorized()){
+    await navigator.locks.request("start/"+sessionKey,async()=>{
+      const current=(await chrome.storage.session.get(sessionKey))[sessionKey];
+      if(!current || current.started || !await dailyAuthorized())return;
+      batch.started=true;
+      await chrome.storage.session.set({[sessionKey]:batch});
+      const {dailyConfig:c}=await chrome.storage.local.get("dailyConfig");
+      if(c?.token!==batch.dailyToken)return;
+      const transfer=new DataTransfer();
+      const bytes=Uint8Array.from(atob(c.data.split(",")[1]),ch=>ch.charCodeAt(0));
+      transfer.items.add(new File([bytes],c.name,{type:"application/pdf"}));
+      el("resume").files=transfer.files;
+      await run(()=>prepareSelected(true));
+    });
   }
   display();
 })().catch(()=>{display();el("status").textContent="Unable to load this selection.";});
