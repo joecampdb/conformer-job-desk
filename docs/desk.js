@@ -115,6 +115,7 @@
     const fit = $("fit").value, track = $("track").value;
     return queues.filter(job => {
       if (!inView(job,list) || (fit && job.band !== fit)) return false;
+      if ($("workMode").value && window.ConformerFeeds.workMode(job) !== $("workMode").value) return false;
       if (track && !job.tracks.includes(track)) return false;
       const haystack = [job.company,job.title,job.location,job.discipline,job.why,job.requirement,...job.tracks.map(key=>tracks.labels[key])].join(" ").toLowerCase();
       return query.every(word => haystack.includes(word));
@@ -268,7 +269,7 @@
       if (job.id === selected && mobile.matches) { list.append(detail); detail.classList.add("mobile-detail"); }
     });
     if (!visible.length) {
-      const msg = $("search").value || $("fit").value || $("track").value ? "No roles match this selection. Try another track, fit level or search." :
+      const msg = $("search").value || $("fit").value || $("track").value || $("workMode").value ? "No roles match this selection. Try another filter or search." :
         {queue:"Your queue is clear. Refresh listings or explore Sources.",ms:"No remaining MS shortlist openings. Check the full queue for more roles.",short:"No remaining roles with a verified short form.",saved:"Select Save role on an opening to keep it here.",applied:"After you submit an application, mark it applied to track it here.",dismissed:"Roles you pass on will appear here."}[view];
       list.append(el("p",msg,"empty"));
     }
@@ -367,6 +368,7 @@
     history.replaceState(null, "", url);
     render();
   });
+  $("workMode").addEventListener("change",render);
   $("search").addEventListener("input",render); $("fit").addEventListener("change",render);
   $("refresh").addEventListener("click",()=>refresh()); $("refreshSources").addEventListener("click",()=>refresh());
   $("makeBatch").addEventListener("click",()=>window.ConformerBatch.open(visible.filter(job=>!job.closed),application));

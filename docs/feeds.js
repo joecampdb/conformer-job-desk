@@ -127,6 +127,7 @@
       ? " Employer " + (ashby ? "published" : "updated") + " " + localDate(stamp) + "." : "";
     return {
       id: source.id + "-" + key, source: source.id, company: source.company, title, location,
+      ...(ashby && (job.workplaceType || job.isRemote === true) ? {workplaceType:job.workplaceType || "Remote"} : {}),
       url: source.url + (ashby ? "/" : "/jobs/") + key,
       discipline, tracks, ...qualifications(description),
       signal: tracks.includes("applications-science")
@@ -170,5 +171,14 @@
       clearTimeout(timer);
     }
   }
-  window.ConformerFeeds = Object.freeze({ sources: Object.freeze(sources), refresh, usLocation });
+  function workMode(job) {
+    const mode = String(job.workplaceType || "").toLowerCase();
+    if (mode === "remote") return "remote";
+    if (["hybrid", "onsite", "on-site"].includes(mode)) return "local";
+    const label = [job.location,job.title].join(" ");
+    if (/\b(?:hybrid|on[- ]?site|in[- ]office|in[- ]person|non[- ]?remote|no remote|not remote)\b/i.test(label)) return "local";
+    if (/\b(?:remote|work from home|telecommut(?:e|ing))\b/i.test(label)) return "remote";
+    return "unknown";
+  }
+  window.ConformerFeeds = Object.freeze({ sources: Object.freeze(sources), refresh, usLocation, workMode });
 })();

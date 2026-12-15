@@ -50,7 +50,7 @@
         <div class="views" role="group" aria-label="Application list">
           <button data-view="queue">Queue <b></b></button><button data-view="ms">MS shortlist <b></b></button><button data-view="short">Short forms <b></b></button><button data-view="saved">Saved <b></b></button><button data-view="applied">Applied <b></b></button><button data-view="dismissed">Passed <b></b></button>
         </div>
-        <div class="find"><label class="search"><span aria-hidden="true"></span><input id="search" type="search" aria-label="Search roles, employers, locations or skills" placeholder="Search roles or locations"></label><select id="track" aria-label="Filter by career track"><option value="">All career tracks</option></select><select id="fit" aria-label="Filter by fit"><option value="">All fit levels</option><option>Prioritize</option><option>Check requirements</option><option>Stretch</option></select></div>
+        <div class="find"><label class="search"><span aria-hidden="true"></span><input id="search" type="search" aria-label="Search roles, employers, locations or skills" placeholder="Search roles or locations"></label><select id="track" aria-label="Filter by career track"><option value="">All career tracks</option></select><select id="workMode" aria-label="Work arrangement"><option value="">All work arrangements</option><option value="remote">Remote</option><option value="local">Hybrid or on-site</option><option value="unknown">Unspecified</option></select><select id="fit" aria-label="Filter by fit"><option value="">All fit levels</option><option>Prioritize</option><option>Check requirements</option><option>Stretch</option></select></div>
       </div>
       <div class="desk-grid">
         <div><div class="list-legend"><span id="matchCount"></span><span>Ranked by fit and pay</span></div><div id="jobs"></div></div>
@@ -80,6 +80,7 @@
     <h2 id="relatedHeading">Find related Greenhouse roles</h2>
     <p>Search U.S. openings beyond the ranked queue by job title. These include adjacent software and data jobs at life-science and health-tech employers. Qualifications require individual review.</p>
     <label>Role family <select id="relatedFamily"><option value="">All related families</option></select></label>
+    <label>Work arrangement <select id="relatedMode"><option value="">All work arrangements</option><option value="remote">Remote</option><option value="local">Hybrid or on-site</option><option value="unknown">Unspecified</option></select></label>
     <label>Title, employer or location <input type="search" id="relatedTerm" placeholder="e.g. bioinformatics"></label>
     <label><input type="checkbox" id="relatedSenior"> Include senior and leadership roles</label>
     <details><summary>Additional employer boards</summary>

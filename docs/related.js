@@ -68,7 +68,8 @@
   const el=id=>document.getElementById(id);
   function matches() {
     const group=el("relatedFamily").value, keyword=el("relatedTerm").value.trim().toLowerCase();
-    const candidates=all.filter(j=>(el("relatedSenior").checked||!j.senior) && (!group||j.groups.includes(group)) &&
+    const mode=el("relatedMode").value;
+    const candidates=all.filter(j=>(!mode || window.ConformerFeeds.workMode(j)===mode) && (el("relatedSenior").checked||!j.senior) && (!group||j.groups.includes(group)) &&
       (!keyword || [j.title,j.company,j.location].join(" ").toLowerCase().includes(keyword)))
       .sort((a,b)=>Number(a.senior)-Number(b.senior)||a.company.localeCompare(b.company)||a.title.localeCompare(b.title));
     // Deduplicate after filtering so a city-specific search retains its own application URL.
@@ -130,14 +131,14 @@
   if(typeof document==="undefined")return;
   const dialog=el("relatedDialog");
   for(const name of Object.keys(families)) el("relatedFamily").add(new Option(name,name));
-  el("findRelated").onclick=()=>{dialog.showModal();if(!loaded)refresh();else show();};
+  el("findRelated").onclick=()=>{el("relatedMode").value=el("workMode").value;dialog.showModal();if(!loaded)refresh();else show();};
   el("relatedClose").onclick=()=>dialog.close();
   el("relatedReload").onclick=refresh;
   el("relatedBoards").oninput=()=>{
     loaded=false;all=[];unavailable=[];show();
     el("relatedCount").textContent="Refresh boards to search your updated sources.";
   };
-  for(const id of ["relatedTerm","relatedFamily","relatedSenior"])el(id).addEventListener("input",show);
+  for(const id of ["relatedTerm","relatedFamily","relatedSenior","relatedMode"])el(id).addEventListener("input",show);
   el("relatedReview").onclick=()=>{
     const selected=matches();
     if(!selected.length)return;
