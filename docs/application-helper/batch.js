@@ -125,6 +125,12 @@ async function inspectOne(row,file,prepare) {
       prepare ? [row.job,profile,file] : [row.job,profile,row.expectedFile || "",row.expectedDigest]);
   } catch { row.report={issue:"Form unavailable. Review it on the employer’s tab."}; }
 }
+async function batchAnswers() {
+  const {answers} = await chrome.storage.local.get("answers");
+  const profile = {...answers};
+  if (batch.dailyToken) delete profile.phone;
+  return profile;
+}
 async function dailyAuthorized() {
   if (!batch.dailyToken) return true;
   const {dailyConfig,answers} = await chrome.storage.local.get(["dailyConfig","answers"]);
@@ -138,7 +144,7 @@ async function prepareSelected(submit) {
   if (submit && (tailored || !el("resume").files.length)) throw Error("Choose one shared PDF first.");
   // Call immediately within the original button gesture, including first-time permission prompts.
   if (!(batch.dailyToken ? await chrome.permissions.contains(permission) : await chrome.permissions.request(permission))) throw Error("Greenhouse access was not granted. Employer links still work.");
-  profile=(await chrome.storage.local.get("answers")).answers || {};
+  profile=await batchAnswers();
   if (submit && ["firstName","lastName","email"].some(k=>!String(profile[k] || "").trim())) {
     throw Error("Save your first name, last name and email in the helper before using Fill and submit.");
   }
@@ -182,7 +188,7 @@ async function prepareSelected(submit) {
 el("prepare").onclick=()=>run(()=>prepareSelected(false));
 el("fillSend").onclick=()=>run(()=>prepareSelected(true));
 el("recheck").onclick=()=>run(async()=>{
-  profile=(await chrome.storage.local.get("answers")).answers || {};
+  profile=await batchAnswers();
   for(const row of rows.filter(r=>r.tabId && r.ledger?.state!=="confirmed")) {
     if (!row.ledger) {
       if (row.needsPreparation) {

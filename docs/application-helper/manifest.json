@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Conformer \u00b7 Application Helper",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Keep your application answers on this device and fill matching fields after a preview.",
   "permissions": [
     "activeTab",

@@ -163,3 +163,13 @@ test("a single fill/send click handles 240 shared-PDF mock forms and releases co
   await batch.control("fillSend").onclick();
   assert.equal(batch.calls.length,count);
 });
+test("scheduled batches omit saved phone without changing manual answers", async () => {
+  const batch=await review([1],{answers:{email:"test@example.invalid",phone:"private"}});
+  let answers=await vm.runInContext("batchAnswers()",batch.ctx);
+  assert.equal(answers.phone,"private");
+  vm.runInContext("batch.dailyToken='scheduled'",batch.ctx);
+  answers=await vm.runInContext("batchAnswers()",batch.ctx);
+  assert.equal(answers.phone,undefined);
+  assert.equal(answers.email,"test@example.invalid");
+  assert.equal(batch.saved.answers.phone,"private");
+});
