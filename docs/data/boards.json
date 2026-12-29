@@ -18,7 +18,7 @@
         "signal": "Show a molecular modeling workflow you could demonstrate to a customer, and explain how you would validate its output.",
         "why": "The employer’s posting mentions molecular dynamics. Employer updated 2026-12-02.",
         "pay": "$120,000–$165,000 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "schrdinger-8045317003",
@@ -38,7 +38,7 @@
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
         "why": "The employer’s posting mentions computational chemist. Employer updated 2026-12-02.",
         "pay": "$100,000–$180,000 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "schrdinger-7786803003",
@@ -57,7 +57,7 @@
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions force field. Employer updated 2026-12-02.",
         "pay": "$120,000–$145,000 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "schrdinger-7776872003",
@@ -76,7 +76,7 @@
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions force field. Employer updated 2026-12-02.",
         "pay": "$120,000–$175,000 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "schrdinger-8008663003",
@@ -96,7 +96,7 @@
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions virtual screening. Employer updated 2026-12-02.",
         "pay": "$130,000–$160,000 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -135,8 +135,8 @@
       "7820024003",
       "7622156003"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "manifoldbio": {
     "items": [
@@ -156,7 +156,7 @@
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-04-30.",
         "pay": "$140,000–$225,000 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -176,8 +176,8 @@
       "5267857007",
       "5323549007"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "xairatherapeutics": {
     "items": [
@@ -197,20 +197,21 @@
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-10-09.",
         "pay": "$198,000–$308,000/year",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
       "4957313007",
       "5261510007",
       "5302739007",
+      "5331300007",
       "5238009007",
       "5308779007",
       "5330253007",
       "5271881007"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "lilasciences": {
     "items": [
@@ -228,7 +229,7 @@
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions bioml. Employer updated 2026-12-22.",
         "pay": "$228,000–$358,000 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "lilasciences-4505107009",
@@ -246,7 +247,7 @@
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer updated 2026-12-22.",
         "pay": "$176,000–$304,000 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -338,8 +339,8 @@
       "4423474009",
       "4535359009"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "radical-numerics": {
     "items": [
@@ -357,7 +358,7 @@
         "requirement": "Strong Python and ML tooling experience (PyTorch or JAX, experiment management, distributed training).",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions biological data. Employer published 2026-03-17.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "radical-numerics-1231630f-f9b5-4f0e-9b08-475fcfd2f3c6",
@@ -373,7 +374,7 @@
         "requirement": "You write production code in Python and at least one typed language, and you are comfortable with containers and infrastructure as…",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions biological data. Employer published 2026-07-03.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "radical-numerics-8c906b4c-c071-4cf5-b073-296ef14f1553",
@@ -389,7 +390,7 @@
         "requirement": "…biology, demonstrated through a PhD or equivalent research or industry experience.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions computational biology. Employer published 2026-11-06.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -412,8 +413,8 @@
       "9a124d17-5ff5-4ed9-9568-5d2745abd13b",
       "43517aa1-7964-441b-91e3-f044c0a19bbc"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "chaidiscovery": {
     "items": [
@@ -433,7 +434,7 @@
         "requirement": "Hands-on experience designing and training large models.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein structure prediction. Employer published 2026-11-03.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "chaidiscovery-16c7c2b9-1bb4-4bea-84be-2eadf913843f",
@@ -452,7 +453,7 @@
         "requirement": "Review the employer’s listed qualifications and experience requirements.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions drug discovery. Employer published 2025-06-30.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "chaidiscovery-19fcda8f-b68a-465a-a960-edc49c7ecdb9",
@@ -470,7 +471,7 @@
         "requirement": "Review the employer’s listed qualifications and experience requirements.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein structure prediction. Employer published 2026-03-06.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "chaidiscovery-9cc94a28-cac9-48a4-a44c-685a870b6288",
@@ -487,7 +488,7 @@
         "requirement": "We value academic research and drug discovery industry experience in antibody engineering, protein design, and computational methods. We are more than…",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein design. Employer published 2026-08-28.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "chaidiscovery-64fcb54e-d008-4551-858a-5c0f3b48f270",
@@ -505,7 +506,7 @@
         "requirement": "Ideal backgrounds include deep industry experience with top AI/ML teams working in large ML codebases, with strong software system design skills,…",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein structure prediction. Employer published 2024-09-04.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "chaidiscovery-4b3b298d-f284-4a2a-80a1-868ddec8d9a9",
@@ -522,7 +523,7 @@
         "requirement": "Deep software engineering expertise, with experience working in large codebases.",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions structure prediction. Employer published 2026-11-03.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -551,8 +552,8 @@
       "4b3b298d-f284-4a2a-80a1-868ddec8d9a9",
       "c3750df4-1e0d-4c4c-b9a8-ed8359c03087"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "genesis-molecular-ai": {
     "items": [
@@ -573,7 +574,7 @@
         "requirement": "PhD (preferred) in computer science, machine learning, chemical engineering, biophysics, physics, or a closely related field; postdoctoral or industry experience is…",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions molecular simulation. Employer published 2026-06-12.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -587,8 +588,8 @@
       "6e9c55b1-73b6-4881-8b7a-f7838626e17d",
       "3de36849-b8da-4da9-bd22-d706343db9e1"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "axiombio": {
     "items": [
@@ -606,7 +607,7 @@
         "requirement": "Review the employer’s listed qualifications and experience requirements.",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions biological data. Employer published 2026-07-17.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "axiombio-71fc473a-1730-4293-95ba-bec8cf266406",
@@ -625,7 +626,7 @@
         "requirement": "An advanced degree in chemistry, computational chemistry, cheminformatics, or a related field, or equivalent experience in drug discovery.",
         "signal": "Link a modeling project and explain the experimental measurement or baseline you used to check it.",
         "why": "The employer’s posting mentions molecular design. Employer published 2026-07-10.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "axiombio-a3191175-40d4-4f75-aec2-18313600413a",
@@ -644,7 +645,7 @@
         "requirement": "Build computational tools and AI agents for LC-MS/MS feature detection, peak alignment, molecular identification, quantification, and quality control.",
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
         "why": "The employer’s posting mentions cheminformatics. Employer published 2026-07-10.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -658,8 +659,8 @@
       "f0828136-6ff2-4297-bb9a-69cc54d61148",
       "1556fd66-1176-46b6-8c43-403c50111078"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "billiontoone": {
     "items": [
@@ -677,7 +678,7 @@
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions bioinformatics. Employer updated 2026-11-20.",
         "pay": "$86,611–$97,491 (period unspecified)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -697,21 +698,21 @@
       "4707633005",
       "4755918005",
       "4761825005",
-      "4707205005",
-      "4707206005",
-      "4707207005",
       "4751610005",
       "4751628005",
+      "4707207005",
       "4707209005",
       "4727611005",
+      "4707206005",
       "4761645005",
+      "4707205005",
       "4740520005",
       "4743194005",
       "4689413005",
       "4707168005",
       "4707185005",
-      "4707191005",
       "4481121005",
+      "4707191005",
       "4760703005",
       "4759319005",
       "4689420005",
@@ -721,7 +722,6 @@
       "4667498005",
       "4748601005",
       "4759199005",
-      "4747896005",
       "4747898005",
       "4747899005",
       "4747902005",
@@ -757,8 +757,8 @@
       "4766076005",
       "4766710005"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "profluent": {
     "items": [
@@ -777,7 +777,7 @@
         "requirement": "PhD (or equivalent industry experience) in Computer Science, Machine Learning, Natural Language Processing, Applied Math, Computational Biology, Statistics, or a related…",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein engineering. Employer updated 2026-12-02.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "profluent-5238462008",
@@ -794,7 +794,7 @@
         "requirement": "PhD (or equivalent industry experience) in Computer Science, Machine Learning, Natural Language Processing, Applied Math, Computational Biology, Statistics, or a related…",
         "signal": "Link a protein structure or design benchmark, explain your contribution, and show how you evaluated it.",
         "why": "The employer’s posting mentions protein engineering. Employer updated 2026-12-02.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -808,8 +808,8 @@
       "5493034008",
       "5508942008"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "quotient": {
     "items": [],
@@ -817,8 +817,8 @@
       "8981007002",
       "8853183002"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "noetik": {
     "items": [
@@ -835,7 +835,7 @@
         "requirement": "Publications and presentations in leading journals and machine learning conferences (e.g. NeurIPS, ICLR, ICML)",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions drug discovery. Employer updated 2026-12-07.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -843,8 +843,8 @@
       "4512849009",
       "4394961009"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "natera": {
     "items": [
@@ -861,7 +861,7 @@
         "requirement": "PhD in Computer Science, Computational Biology, Biomedical Engineering, Bioinformatics, Statistics, or a related quantitative discipline with a focus on machine learning…",
         "signal": "Show a reproducible analysis and one quality check that changed your interpretation.",
         "why": "The employer’s posting mentions computational biology. Employer updated 2026-12-02.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -870,52 +870,49 @@
       "6183733004",
       "6098931004",
       "5688076004",
-      "6238076004",
-      "6274285004",
-      "6220804004",
       "6282407004",
-      "6291336004",
+      "6307075004",
+      "6220804004",
+      "6274285004",
+      "6238076004",
+      "6307058004",
       "6241582004",
       "6190533004",
       "6291612004",
       "6242264004",
-      "6297477004",
       "5828546004",
-      "6268558004",
       "6270547004",
+      "6268558004",
       "6291603004",
       "6201363004",
       "6128916004",
       "6020976004",
       "6277461004",
-      "6256158004",
+      "6304531004",
       "6276979004",
       "6252623004",
       "6196291004",
       "6102265004",
+      "6307077004",
+      "6303922004",
       "6222140004",
       "6262699004",
-      "6303922004",
-      "6254624004",
       "6264740004",
-      "6252778004",
-      "6238057004",
-      "6284219004",
+      "6254624004",
       "6203762004",
       "6282910004",
       "6268212004",
       "6241563004",
-      "6303942004",
-      "6241580004",
-      "6294390004",
       "6284384004",
+      "6241580004",
+      "6303942004",
       "6227032004",
       "6134208004",
+      "6119624004",
       "6269267004",
       "6119610004",
-      "6119593004",
       "6119626004",
-      "6119624004",
+      "6119593004",
       "6269265004",
       "6232775004",
       "6228888004",
@@ -944,20 +941,20 @@
       "6264409004",
       "6250248004",
       "6239427004",
-      "6236212004",
       "6233380004",
+      "6236212004",
       "6253508004",
       "6250688004",
       "6206847004",
       "6300760004",
       "6263455004",
-      "6291883004",
       "6301953004",
+      "6291883004",
       "6291545004",
       "6004385004",
       "6250486004",
-      "6211092004",
       "5985669004",
+      "6211092004",
       "6276969004",
       "6239189004",
       "6251372004",
@@ -967,34 +964,34 @@
       "6293591004",
       "6277418004",
       "6290605004",
+      "6290480004",
       "6241587004",
       "6285204004",
-      "6270328004",
       "6301996004",
       "6178816004",
       "6270364004",
       "6206408004",
       "6265298004",
       "6217258004",
-      "6288602004",
+      "6303718004",
       "6236356004",
       "6285599004",
       "6283958004",
       "6299463004",
       "6299467004",
       "6299465004",
+      "6304595004",
       "6260844004",
-      "6241707004",
       "6146756004",
+      "6241707004",
       "6209754004",
       "6222124004",
       "6229671004",
       "6291998004",
-      "6293519004",
-      "6237859004",
       "6230402004",
-      "6291448004",
+      "6237859004",
       "6296009004",
+      "6291448004",
       "6188125004",
       "6187349004",
       "6239912004",
@@ -1012,6 +1009,7 @@
       "6267607004",
       "6007679004",
       "6123519004",
+      "6270794004",
       "6254824004",
       "6209752004",
       "6286020004",
@@ -1022,7 +1020,6 @@
       "6272204004",
       "6274494004",
       "6230422004",
-      "6241512004",
       "6279869004",
       "5766365004",
       "6255111004",
@@ -1039,8 +1036,8 @@
       "6291369004",
       "6252788004",
       "6298571004",
-      "6260842004",
       "6212114004",
+      "6260842004",
       "5830803004",
       "6221120004",
       "6219612004",
@@ -1048,8 +1045,8 @@
       "6267456004",
       "6264419004",
       "6128396004",
-      "6250768004",
       "6254068004",
+      "6250768004",
       "6228781004",
       "6266127004",
       "5981422004",
@@ -1060,8 +1057,8 @@
       "5982785004",
       "6111276004"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "ginkgobioworks": {
     "items": [
@@ -1081,7 +1078,7 @@
         "requirement": "Ph.D. in cheminformatics, computational chemistry, organic chemistry, medicinal chemistry, or a closely related quantitative field, plus 3 years of relevant industry…",
         "signal": "Show an example where your calculation changed which compounds you would prioritize.",
         "why": "The employer’s posting mentions cheminformatics. Employer updated 2026-08-25.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -1102,8 +1099,8 @@
       "5033171007",
       "5033167007"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "owkin": {
     "items": [
@@ -1121,7 +1118,7 @@
         "requirement": "An engineering background: a degree in computer science, software engineering, bioinformatics or a similar field, or equivalent hands-on experience",
         "signal": "Show a reproducible discovery workflow and the research decision it supports.",
         "why": "The employer’s posting mentions bioinformatics. Employer published 2026-12-07.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -1134,8 +1131,8 @@
       "237a2162-2a14-4bb5-b799-f5eae6cb7400",
       "afd29b0f-c38f-4129-adb1-d379a56dfe00"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "agency": {
     "items": [
@@ -1152,7 +1149,7 @@
         "requirement": "A PhD in biology or a closely related life‑science field is ideal; peer‑reviewed publications, wet‑lab or field research, or hands‑on laboratory…",
         "signal": "Show a reproducible discovery workflow and the research decision it supports.",
         "why": "The role fits freelance bioml. Employer updated 2026-11-09.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "agency-4577600101",
@@ -1169,7 +1166,7 @@
         "requirement": "A master’s or PhD in chemistry or a closely related field is ideal; peer‑reviewed publications, wet-lab or field research, or hands-on…",
         "signal": "Show a reproducible discovery workflow and the research decision it supports.",
         "why": "The employer’s posting mentions molecular dynamics. Employer updated 2026-11-09.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       },
       {
         "id": "agency-4607789101",
@@ -1184,7 +1181,7 @@
         "requirement": "A bachelor’s, master’s, or PhD in a science field is ideal; teaching experience, published work, lab or field research, or science…",
         "signal": "Show a reproducible discovery workflow and the research decision it supports.",
         "why": "The role fits freelance bioml. Employer updated 2026-11-09.",
-        "checked": "2026-12-27"
+        "checked": "2026-12-29"
       }
     ],
     "keys": [
@@ -2006,8 +2003,8 @@
       "4809658101",
       "4660233101"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   },
   "prolificacademicltd": {
     "items": [],
@@ -6313,7 +6310,7 @@
       "5015965101",
       "5015926101"
     ],
-    "date": "2026-12-27",
-    "at": 1798380261630
+    "date": "2026-12-29",
+    "at": 1798553028113
   }
 }
