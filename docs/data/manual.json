@@ -2,55 +2,55 @@
   "desres-909": {
     "state": "listed",
     "note": "Employer lists the application link for this requisition.",
-    "at": 1798553969748,
-    "lastConfirmed": 1798553969748
+    "at": 1798746957214,
+    "lastConfirmed": 1798746957214
   },
   "promega-4401": {
     "state": "unconfirmed",
     "note": "Employer portal could not be reached.",
-    "at": 1798553969748,
+    "at": 1798746957214,
     "lastConfirmed": 1797516205615
   },
   "az-r261783": {
-    "state": "unconfirmed",
-    "note": "Employer portal requires a manual check.",
-    "at": 1798553969748,
-    "lastConfirmed": 1797516205615
+    "state": "closed",
+    "note": "Employer deadline passed.",
+    "at": 1798746957214,
+    "lastConfirmed": 1798746957214
   },
   "takeda-r0187096": {
     "state": "listed",
     "note": "Employer page shows the requisition and an application action.",
-    "at": 1798553969748,
-    "lastConfirmed": 1798553969748
+    "at": 1798746957214,
+    "lastConfirmed": 1798746957214
   },
   "cdd-applications-scientist": {
     "state": "listed",
     "note": "Employer links to the role from its current careers page.",
-    "at": 1798553969748,
-    "lastConfirmed": 1798553969748
+    "at": 1798746957214,
+    "lastConfirmed": 1798746957214
   },
   "nanome-apps-computational-chemist": {
     "state": "listed",
     "note": "Employer links to the role from its current careers page.",
-    "at": 1798553969748,
-    "lastConfirmed": 1798553969748
+    "at": 1798746957214,
+    "lastConfirmed": 1798746957214
   },
   "cdd-informatics-ml-engineer": {
     "state": "listed",
     "note": "Employer links to the role from its current careers page.",
-    "at": 1798553969748,
-    "lastConfirmed": 1798553969748
+    "at": 1798746957214,
+    "lastConfirmed": 1798746957214
   },
   "abbvie-3743990017066596": {
     "state": "listed",
     "note": "Employer marks this requisition open for applications.",
-    "at": 1798553969748,
-    "lastConfirmed": 1798553969748
+    "at": 1798746957214,
+    "lastConfirmed": 1798746957214
   },
   "pfizer-4959328": {
     "state": "unconfirmed",
     "note": "Employer portal requires a manual check.",
-    "at": 1798553969748,
+    "at": 1798746957214,
     "lastConfirmed": 1797364571432
   }
 }
